@@ -1,0 +1,135 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Create Slider{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <section class="admin-header">
+
+        <div>
+            <span>Admin Panel</span>
+            <h1>Add Slider</h1>
+            <p>Create a new homepage hero slider banner.</p>
+        </div>
+
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin.sliders') }}" class="btn btn-light">
+                Back to Sliders
+            </a>
+        </div>
+
+    </section>
+
+    {% include "partials/admin/alerts.html" %}
+
+    <section class="add-product-wrapper">
+
+        <form
+            action="{{ url_for('admin.create_slider') }}"
+            method="POST"
+            enctype="multipart/form-data"
+            class="admin-card add-product-form"
+        >
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Slider Information</h2>
+                    <p>Fill in the slider details below</p>
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Title</label>
+                    <input type="text" name="title" placeholder="Example: New Season Arrivals" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Subtitle / Description</label>
+                    <textarea name="subtitle" placeholder="Write slider description..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Button Text</label>
+                    <input type="text" name="button_text" placeholder="Example: Shop Now">
+                </div>
+
+                <div class="form-group">
+                    <label>Button Link</label>
+                    <input type="text" name="button_link" placeholder="Example: /products/asus-rog-strix-g16">
+                </div>
+
+                <div class="form-group">
+                    <label>Order / Position number</label>
+                    <input type="number" name="sort_order" min="0" placeholder="0" value="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+
+                    <select name="status" required>
+                        <option value="1">Active</option>
+                        <option value="0">Inactive</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>Slider Image</label>
+
+                    <div class="product-upload-box">
+
+                        <div class="upload-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 16V4"></path>
+                                <path d="M7 9l5-5 5 5"></path>
+                                <path d="M5 20h14"></path>
+                            </svg>
+
+                        </div>
+
+                        <h3>Upload slider image</h3>
+
+                        <p>
+                            PNG, JPG or WEBP up to 5MB
+                        </p>
+
+                        <input
+                            type="file"
+                            name="image"
+                            accept=".png,.jpg,.jpeg,.webp"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+                <a href="{{ url_for('admin.sliders') }}" class="btn btn-light">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Create Slider
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

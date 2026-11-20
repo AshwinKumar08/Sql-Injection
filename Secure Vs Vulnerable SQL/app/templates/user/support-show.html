@@ -1,0 +1,175 @@
+{% extends "layouts/user.html" %}
+
+{% block title %}
+Ticket Conversation | GOLIMAR Computer Store
+{% endblock %}
+
+{% block breadcrumb_title %}
+Ticket Conversation
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-content">
+
+    <div class="support-header">
+
+        <div>
+            <span>SUPPORT</span>
+            <h1>Ticket Conversation</h1>
+            <p>
+                View your ticket details and support team replies.
+            </p>
+        </div>
+
+        <a href="{{ url_for('public.user_support') }}" class="support-create-btn">
+            Back to Tickets
+        </a>
+
+    </div>
+
+    <div class="ticket-card">
+
+        <div class="ticket-top">
+
+            <div>
+                <small>Ticket ID</small>
+                <strong>#SUP-{{ "%04d"|format(ticket.id) }}</strong>
+            </div>
+
+            <div>
+                <small>Date</small>
+                <strong>{{ ticket.created_at }}</strong>
+            </div>
+
+            <div>
+                <small>Department</small>
+                <strong>{{ ticket.department }}</strong>
+            </div>
+
+            <div>
+                <small>Status</small>
+                <span class="ticket-status {{ ticket.status }}">
+                    {{ ticket.status|capitalize }}
+                </span>
+            </div>
+
+        </div>
+
+        <div class="ticket-body">
+
+            <h3>{{ ticket.subject }}</h3>
+
+            <p>
+                {{ ticket.message }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-box support-conversation-box">
+
+        <div class="box-header">
+            <h2>Conversation</h2>
+        </div>
+
+        <div class="conversation-list">
+
+            <div class="conversation-message user-message">
+
+                <div class="conversation-avatar">
+                    U
+                </div>
+
+                <div class="conversation-content">
+
+                    <div class="conversation-meta">
+                        <strong>You</strong>
+                        <span>{{ ticket.created_at }}</span>
+                    </div>
+
+                    <p>
+                        {{ ticket.message }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% if replies %}
+
+                {% for reply in replies %}
+
+                    <div class="conversation-message {{ 'admin-message' if reply.is_admin else 'user-message' }}">
+
+                        <div class="conversation-avatar">
+                            {{ 'A' if reply.is_admin else 'U' }}
+                        </div>
+
+                        <div class="conversation-content">
+
+                            <div class="conversation-meta">
+                                <strong>
+                                    {{ 'Support Team' if reply.is_admin else 'You' }}
+                                </strong>
+                                <span>{{ reply.created_at }}</span>
+                            </div>
+
+                            <p>
+                                {{ reply.message }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-conversation">
+                    No replies yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        {% if ticket.status != "closed" %}
+
+    <form 
+        action="{{ url_for('public.user_support_reply', ticket_id=ticket.id) }}" 
+        method="POST"
+        class="ticket-reply-form"
+    >
+
+        <div class="form-group">
+            <label>Write Reply</label>
+
+            <textarea 
+                name="message"
+                placeholder="Write your message..."
+                required
+            ></textarea>
+        </div>
+
+        <button type="submit" class="submit-ticket-btn">
+            Send Reply
+        </button>
+
+    </form>
+
+{% else %}
+
+    <div class="closed-ticket-message">
+        This ticket is closed. You can no longer reply to this conversation.
+    </div>
+
+{% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

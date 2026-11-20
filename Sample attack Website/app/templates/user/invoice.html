@@ -1,0 +1,154 @@
+{% extends "layouts/public.html" %}
+{% block title %}Invoice | GOLIMAR Computer Store{% endblock %}
+
+
+{% block content %}
+
+<main class="invoice-page">
+
+    <div class="container">
+
+        <div class="invoice-actions">
+            <a href="order-detail.html">Back to Order</a>
+
+            <div>
+                <button>Download PDF</button>
+                <button class="secondary">Print Invoice</button>
+            </div>
+        </div>
+
+        <section class="invoice-paper">
+
+            <div class="invoice-header">
+
+                <div class="invoice-brand">
+                    <div class="invoice-logo-box">⌁</div>
+
+                    <div>
+                        <h1>NORD<span>EX</span></h1>
+                        <p>Computer Store</p>
+                    </div>
+                </div>
+
+                <div class="invoice-title">
+                    <h2>Invoice</h2>
+                    <p>#INV-2026-1024</p>
+                </div>
+
+            </div>
+
+            <div class="invoice-info-grid">
+
+                <div class="invoice-info-box">
+                    <h3>Invoice From</h3>
+                    <p>
+                        NORDEX Computer Store<br>
+                        Rostock, Germany<br>
+                        support@nordex-store.com<br>
+                        +49 381 000 000
+                    </p>
+                </div>
+
+                <div class="invoice-info-box">
+                    <h3>Invoice To</h3>
+                    <p>
+                        Elshan User<br>
+                        Musterstraße 12<br>
+                        18055 Rostock<br>
+                        Germany
+                    </p>
+                </div>
+
+                <div class="invoice-info-box">
+                    <h3>Invoice Details</h3>
+                    <p>
+                        Invoice Date: 13 May 2026<br>
+                        Order ID: #NDX-1024<br>
+                        Payment: Credit Card<br>
+                        Status: Paid
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="invoice-table">
+
+                <div class="invoice-row invoice-head">
+                    <span>Product</span>
+                    <span>Qty</span>
+                    <span>Unit Price</span>
+                    <span>Total</span>
+                </div>
+
+                <div class="invoice-row">
+                    <span>ASUS ROG Strix G16 Gaming Laptop</span>
+                    <span>1</span>
+                    <span>$1,299.99</span>
+                    <span>$1,299.99</span>
+                </div>
+
+                <div class="invoice-row">
+                    <span>NVIDIA GeForce RTX 4070 Ti</span>
+                    <span>1</span>
+                    <span>$799.99</span>
+                    <span>$799.99</span>
+                </div>
+
+                <div class="invoice-row">
+                    <span>Dell UltraSharp 27" 4K Monitor</span>
+                    <span>1</span>
+                    <span>$419.99</span>
+                    <span>$419.99</span>
+                </div>
+
+            </div>
+
+            <div class="invoice-bottom">
+
+                <div class="invoice-note">
+                    <h3>Note</h3>
+                    <p>
+                        Thank you for shopping with NORDEX Computer Store.
+                        Please keep this invoice for your records.
+                    </p>
+                </div>
+
+                <div class="invoice-summary">
+
+                    <div>
+                        <span>Subtotal</span>
+                        <strong>$2,519.97</strong>
+                    </div>
+
+                    <div>
+                        <span>Shipping</span>
+                        <strong>Free</strong>
+                    </div>
+
+                    <div>
+                        <span>Tax</span>
+                        <strong>$0.00</strong>
+                    </div>
+
+                    <div class="invoice-total">
+                        <span>Total</span>
+                        <strong>$2,519.97</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="invoice-footer-note">
+                <p>
+                    This invoice was generated electronically and does not require a signature.
+                </p>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

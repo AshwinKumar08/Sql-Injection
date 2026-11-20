@@ -1,0 +1,274 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Edit Comment{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <section class="admin-header">
+
+        <div>
+            <span>Admin Panel</span>
+
+            <h1>Edit Comment</h1>
+
+            <p>
+                Review, update and reply to customer comments.
+            </p>
+        </div>
+
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin.comments') }}" class="btn btn-light">
+                Back to Comments
+            </a>
+        </div>
+
+    </section>
+
+    {% include "partials/admin/alerts.html" %}
+
+    <section class="edit-comment-grid">
+
+        <div class="admin-card edit-comment-form">
+
+            <form
+                method="POST"
+                action="{{ url_for('admin.edit_comment', comment_id=comment.id) }}"
+            >
+
+                <input type="hidden" name="action" value="update_comment">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Comment Details</h2>
+                        <p>Edit the selected customer comment</p>
+                    </div>
+
+                    {% if comment.is_approved %}
+                        <span class="badge paid">Approved</span>
+                    {% else %}
+                        <span class="badge pending">Pending</span>
+                    {% endif %}
+
+                </div>
+
+                <div class="comment-info-box">
+
+                    <div class="comment-user">
+
+                        <div class="comment-avatar">
+                            {{ comment.user_name[0]|upper if comment.user_name else "U" }}
+                        </div>
+
+                        <div>
+                            <strong>{{ comment.user_name or "Unknown User" }}</strong>
+                            <small>{{ comment.user_email or "No email" }}</small>
+                        </div>
+
+                    </div>
+
+                    <div class="comment-product-info">
+                        <span>Product</span>
+                        <strong>{{ comment.product_name or "Unknown Product" }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Status</label>
+
+                        <select name="status">
+                            <option value="approved" {% if comment.is_approved %}selected{% endif %}>
+                                Approved
+                            </option>
+
+                            <option value="pending" {% if not comment.is_approved %}selected{% endif %}>
+                                Pending
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Created At</label>
+
+                        <input
+                            type="text"
+                            value="{{ comment.created_at }}"
+                            disabled
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Customer Comment</label>
+
+                        <textarea name="content" required>{{ comment.content }}</textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="{{ url_for('admin.comments') }}" class="btn btn-light">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div class="comment-reply-section">
+
+                <div class="card-header reply-header">
+
+                    <div>
+                        <h2>Admin Reply</h2>
+                        <p>Write a reply to this customer comment</p>
+                    </div>
+
+                </div>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('admin.edit_comment', comment_id=comment.id) }}"
+                >
+
+                    <input type="hidden" name="action" value="add_reply">
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+                            <label>Reply Message</label>
+
+                            <textarea
+                                name="reply_content"
+                                placeholder="Write your reply here..."
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn btn-primary">
+                            Send Reply
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div class="existing-replies">
+
+                    <h3>Replies</h3>
+
+                    {% if replies %}
+
+                        {% for reply in replies %}
+
+                            <div class="reply-item">
+
+                                <div class="comment-user">
+
+                                    <div class="comment-avatar">
+                                        {{ reply.user_name[0]|upper if reply.user_name else "A" }}
+                                    </div>
+
+                                    <div>
+                                        <strong>{{ reply.user_name or "Admin" }}</strong>
+                                        <small>{{ reply.created_at }}</small>
+                                    </div>
+
+                                </div>
+
+                                <p>
+                                    {{ reply.content }}
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p class="empty-replies">
+                            No replies yet.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <aside class="admin-card comment-preview-panel">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Preview</h2>
+                    <p>How this comment appears</p>
+                </div>
+
+            </div>
+
+            <div class="preview-comment-card">
+
+                <div class="comment-user">
+
+                    <div class="comment-avatar">
+                        {{ comment.user_name[0]|upper if comment.user_name else "U" }}
+                    </div>
+
+                    <div>
+                        <strong>{{ comment.user_name or "Unknown User" }}</strong>
+                        <small>{{ comment.created_at }}</small>
+                    </div>
+
+                </div>
+
+                <p>
+                    {{ comment.content }}
+                </p>
+
+                {% if replies %}
+
+                    <div class="preview-replies-list">
+
+                        {% for reply in replies %}
+
+                            <div class="preview-reply">
+
+                                <strong>Admin Reply</strong>
+
+                                <span>
+                                    {{ reply.content }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,2 +1,0 @@
--- schema.sql - Placeholder for SQL Injection Lab DB Schema (Phase 1)
--- No tables, indexes, constraints, or database relationships are defined in this phase.

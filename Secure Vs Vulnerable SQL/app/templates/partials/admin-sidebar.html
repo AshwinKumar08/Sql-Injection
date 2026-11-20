@@ -1,0 +1,74 @@
+<aside class="admin-sidebar">
+
+    <div class="admin-brand">
+        <div class="admin-brand-icon">A</div>
+        <div>
+            <h2>Admin Panel</h2>
+            <p>Golimar Store</p>
+        </div>
+    </div>
+
+    <nav class="admin-menu">
+        <a href="{{ url_for('admin.admin_home') }}"
+           class="{% if active_page == 'admin_home' %}active{% endif %}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin.users') }}"
+           class="{% if active_page == 'admin_users' %}active{% endif %}">
+            Users
+        </a>
+
+        <a href="{{ url_for('admin.products') }}"
+           class="{% if active_page == 'admin_products' %}active{% endif %}">
+            Products
+        </a>
+
+        <a href="{{ url_for('admin.sliders') }}"
+           class="{% if active_page == 'admin_sliders' %}active{% endif %}">
+            Slider
+        </a>
+
+        <a href="{{ url_for('admin.categories') }}"
+           class="{% if active_page == 'admin_categories' %}active{% endif %}">
+            Categories
+        </a>
+
+        <a href="{{ url_for('admin.orders') }}"
+           class="{% if active_page == 'admin_orders' %}active{% endif %}">
+            Orders
+        </a>
+
+        <a href="{{ url_for('admin.comments') }}"
+           class="{% if active_page == 'admin_comments' %}active{% endif %}">
+            Comments
+        </a>
+
+        <a href="{{ url_for('admin.tickets') }}"
+           class="{% if active_page == 'admin_tickets' %}active{% endif %}">
+            Tickets
+        </a>
+
+        <a href="{{ url_for('admin.settings') }}"
+           class="{% if active_page == 'admin_settings' %}active{% endif %}">
+            Settings
+        </a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+
+    <a href="{{ url_for('auth.logout') }}" class="logout-link">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"></path>
+            <path d="M10 17l5-5-5-5"></path>
+            <path d="M15 12H3"></path>
+        </svg>
+
+        <span>Logout</span>
+
+    </a>
+
+</div>
+
+</aside>

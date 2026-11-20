@@ -1,0 +1,55 @@
+<!-- Frontend Developer -->
+ 
+ <nav class="main-nav">
+    <div class="container nav-content">
+
+        <a href="{{ url_for('public.categories') }}">
+            <button class="all-category-btn">
+                <span class="menu-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16"></path>
+                        <path d="M4 12h16"></path>
+                        <path d="M4 17h16"></path>
+                    </svg>
+                </span> All Categories
+            </button>
+        </a>
+
+        <ul class="nav-menu">
+           <li><a href="{{ url_for('public.home') }}">Home</a></li>
+           <li><a href="{{ url_for('public.categories') }}">Categories</a></li>
+           <li><a href="{{ url_for('public.products') }}">Products</a></li>
+           <li><a href="{{ url_for('public.about') }}">About</a></li>
+           <li><a href="{{ url_for('public.contact_us') }}">Contact</a></li>
+        </ul>
+
+        <div class="nav-services">
+            <div>
+                <span class="delivery-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 6h11v9H3z"></path>
+                        <path d="M14 9h4l3 3v3h-7"></path>
+                        <circle cx="7.5" cy="18" r="1.5"></circle>
+                        <circle cx="18" cy="18" r="1.5"></circle>
+                    </svg>
+                </span>
+
+                <p><strong>Free Shipping</strong><small>On orders over $99</small></p>
+            </div>
+            
+            <div>
+                <span class="shield-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"></path>
+                    </svg>
+
+                </span>
+                <p><strong>2-Year Warranty</strong><small>On most products</small></p>
+            </div>
+        </div>
+
+    </div>
+</nav>

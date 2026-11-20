@@ -1,0 +1,16 @@
+.git
+.gitignore
+.venv
+venv
+node_modules
+__pycache__
+*.pyc
+*.pyo
+*.stackdump
+.env
+*.db
+*.sqlite
+*.sqlite3
+docs
+tests
+scratch

@@ -1,0 +1,247 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Reply Ticket{% endblock %}
+
+{% block content %}
+
+    <div class="admin-container">
+
+        <section class="admin-header">
+
+            <div>
+                <span>Support Ticket</span>
+
+                <h1>Reply Ticket</h1>
+
+                <p>
+                    Review the customer request and send a helpful support response.
+                </p>
+            </div>
+
+            <div class="admin-header-actions">
+                <a href="{{ url_for('admin.tickets') }}" class="btn btn-light">Back to Tickets</a>
+            </div>
+
+        </section>
+
+        {% include "partials/admin/alerts.html" %}
+
+        <section class="reply-ticket-grid">
+
+            <div class="reply-ticket-main">
+
+                <div class="admin-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h2>#TCK-{{ "%04d"|format(ticket.id) }}</h2>
+                            <p>{{ ticket.subject }} · {{ ticket.created_at }}</p>
+                        </div>
+
+                        <div class="ticket-status-group">
+                            <span class="badge {{ ticket.status }}">
+                                {{ ticket.status|capitalize }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="ticket-customer-box">
+
+                        <div class="ticket-user">
+
+                            <div class="ticket-avatar">
+                                {{ ticket.user_name[0]|upper if ticket.user_name else "U" }}
+                            </div>
+
+                            <div>
+                                <strong>{{ ticket.user_name or "Unknown User" }}</strong>
+                                <small>{{ ticket.user_email or "No email" }}</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="ticket-message-box">
+
+                        <span>Customer Message</span>
+
+                        <p>
+                            {{ ticket.message }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <form method="POST" action="{{ url_for('admin.ticket_reply', ticket_id=ticket.id) }}" class="admin-card reply-ticket-form">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h2>Write Reply</h2>
+                            <p>Send a response to the customer</p>
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+                            <label>Reply Message</label>
+
+                            <textarea
+                                name="message"
+                                class="ticket-reply-textarea"
+                                placeholder="Write your reply here..."
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="reply-ticket-options">
+
+                        <label class="reply-checkbox">
+                            <input type="checkbox" name="close_after_reply" value="1">
+                            <span>Close ticket after sending reply</span>
+                        </label>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="{{ url_for('admin.tickets') }}" class="btn btn-light">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Send Reply</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <aside class="reply-ticket-side">
+
+                <div class="admin-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Ticket Info</h2>
+                            <p>Current ticket details</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-list">
+
+                        <div>
+                            <span>Ticket ID</span>
+                            <strong>#TCK-{{ "%04d"|format(ticket.id) }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Customer</span>
+                            <strong>{{ ticket.user_name or "Unknown User" }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Email</span>
+                            <strong>{{ ticket.user_email or "No email" }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Created</span>
+                            <strong>{{ ticket.created_at }}</strong>
+                        </div>
+
+                        <div>
+
+                            <span>Status</span>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('admin.update_ticket_status', ticket_id=ticket.id) }}"
+                                class="ticket-status-form"
+                            >
+
+                                <select
+                                    name="status"
+                                    class="ticket-status-select"
+                                    onchange="this.form.submit()"
+                                >
+                                    <option value="open" {% if ticket.status == "open" %}selected{% endif %}>
+                                        Open
+                                    </option>
+
+                                    <option value="pending" {% if ticket.status == "pending" %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="closed" {% if ticket.status == "closed" %}selected{% endif %}>
+                                        Closed
+                                    </option>
+                                </select>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Previous Replies</h2>
+                            <p>Conversation history</p>
+                        </div>
+                    </div>
+
+                    <div class="ticket-thread">
+
+                        <div class="thread-item customer">
+                            <strong>{{ ticket.user_name or "Customer" }}</strong>
+
+                            <p>
+                                {{ ticket.message }}
+                            </p>
+
+                            <small>{{ ticket.created_at }}</small>
+                        </div>
+
+                        {% for reply in replies %}
+
+                            <div class="thread-item admin">
+                                <strong>{{ reply.user_name or "Admin" }}</strong>
+
+                                <p>
+                                    {{ reply.message }}
+                                </p>
+
+                                <small>{{ reply.created_at }}</small>
+                            </div>
+
+                        {% else %}
+
+                            <div class="thread-item admin">
+                                <strong>No replies yet</strong>
+
+                                <p>
+                                    This ticket has not received any admin reply.
+                                </p>
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,215 @@
+{% extends "layouts/user.html" %}
+
+{% block title %}
+Support | GOLIMAR Computer Store
+{% endblock %}
+
+{% block breadcrumb_title %}
+Support
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-content">
+
+    <div class="support-header">
+
+        <div>
+            <span>SUPPORT</span>
+            <h1>Support Tickets</h1>
+            <p>
+                Contact our support team and track your ticket requests.
+            </p>
+        </div>
+
+        <a href="#create-ticket" class="support-create-btn">
+            Create New Ticket
+        </a>
+
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+
+                <div class="admin-alert {{ category }}-alert">
+
+                    <div class="admin-alert-content">
+                        <span class="alert-icon">✓</span>
+                        <span>
+                            <strong>{{ "Success!" if category == "success" else "Notice!" }}</strong>
+                            {{ message }}
+                        </span>
+                    </div>
+
+                    <button type="button" class="close-admin-alert">
+                        ×
+                    </button>
+
+                </div>
+
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Stats -->
+    <div class="support-stats">
+
+        <div class="support-stat-card">
+            <h3>{{ stats.total_tickets or 0 }}</h3>
+            <p>Total Tickets</p>
+        </div>
+
+        <div class="support-stat-card">
+            <h3>{{ stats.open_tickets or 0 }}</h3>
+            <p>Open</p>
+        </div>
+
+        <div class="support-stat-card">
+            <h3>{{ stats.answered_tickets or 0 }}</h3>
+            <p>Answered</p>
+        </div>
+
+        <div class="support-stat-card">
+            <h3>{{ stats.closed_tickets or 0 }}</h3>
+            <p>Closed</p>
+        </div>
+
+    </div>
+
+    <!-- Ticket Form -->
+    <div id="create-ticket" class="dashboard-box support-form-box">
+
+        <div class="box-header">
+            <h2>Create Support Ticket</h2>
+        </div>
+
+        <form action="{{ url_for('public.store_support_ticket') }}" method="POST">
+
+            <div class="support-form-grid">
+
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input 
+                        type="text" 
+                        name="subject"
+                        placeholder="Order problem, refund, shipment..."
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+
+                    <select name="department" required>
+                        <option value="Technical Support">Technical Support</option>
+                        <option value="Orders">Orders</option>
+                        <option value="Payments">Payments</option>
+                        <option value="Shipping">Shipping</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Message</label>
+
+                    <textarea 
+                        name="message"
+                        placeholder="Describe your problem..."
+                        required
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-ticket-btn">
+                Submit Ticket
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Ticket List -->
+    <div class="tickets-list">
+
+        {% if tickets %}
+
+            {% for ticket in tickets %}
+
+                <div class="ticket-card">
+
+                    <div class="ticket-top">
+
+                        <div>
+                            <small>Ticket ID</small>
+                            <strong>#SUP-{{ "%04d"|format(ticket.id) }}</strong>
+                        </div>
+
+                        <div>
+                            <small>Date</small>
+                            <strong>{{ ticket.created_at }}</strong>
+                        </div>
+
+                        <div>
+                            <small>Department</small>
+                            <strong>{{ ticket.department }}</strong>
+                        </div>
+
+                        <div>
+                            <small>Status</small>
+                            <span class="ticket-status {{ ticket.status }}">
+                                {{ ticket.status|capitalize }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="ticket-body">
+
+                        <h3>{{ ticket.subject }}</h3>
+
+                        <p>
+                            {{ ticket.message }}
+                        </p>
+
+                    </div>
+
+                    <div class="ticket-bottom">
+
+                        <div class="ticket-meta">
+                            {% if ticket.last_reply_at %}
+                                Last reply: {{ ticket.last_reply_at }}
+                            {% else %}
+                                No reply yet
+                            {% endif %}
+                        </div>
+
+                        <a 
+                            href="{{ url_for('public.user_support_show', ticket_id=ticket.id) }}"
+                            class="view-ticket-btn"
+                        >
+                            View Conversation
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="dashboard-box empty-box">
+                <h3>No support tickets yet</h3>
+                <p>
+                    You have not created any support ticket yet.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

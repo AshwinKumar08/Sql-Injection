@@ -1,0 +1,193 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Wishlist | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="wishlist-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>›</span>
+            <p>Wishlist</p>
+        </div>
+
+        <div class="wishlist-header">
+
+            <div>
+                <h1>My Wishlist</h1>
+                <p>Save your favorite products and purchase them later.</p>
+            </div>
+
+            <div class="wishlist-count">
+                4 Products
+            </div>
+
+        </div>
+
+        <section class="wishlist-layout">
+
+            <!-- Wishlist Products -->
+            <div class="wishlist-products">
+
+                <!-- Item -->
+                <div class="wishlist-card">
+
+                    <button class="remove-btn">×</button>
+
+                    <div class="wishlist-image">
+                        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80" alt="">
+                    </div>
+
+                    <div class="wishlist-content">
+
+                        <small>Laptop</small>
+
+                        <h2>ASUS ROG Strix G16 Gaming Laptop</h2>
+
+                        <div class="wishlist-rating">
+                            ★★★★★
+                            <span>(128 Reviews)</span>
+                        </div>
+
+                        <p>
+                            Powerful gaming laptop with RTX graphics,
+                            advanced cooling and high refresh display.
+                        </p>
+
+                        <div class="wishlist-bottom">
+
+                            <div>
+                                <strong>$1,299.99</strong>
+                                <span>In Stock</span>
+                            </div>
+
+                            <button>Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Item -->
+                <div class="wishlist-card">
+
+                    <button class="remove-btn">×</button>
+
+                    <div class="wishlist-image">
+                        <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80" alt="">
+                    </div>
+
+                    <div class="wishlist-content">
+
+                        <small>Graphics Card</small>
+
+                        <h2>NVIDIA GeForce RTX 4070 Ti</h2>
+
+                        <div class="wishlist-rating">
+                            ★★★★★
+                            <span>(96 Reviews)</span>
+                        </div>
+
+                        <p>
+                            High-end graphics card for gaming,
+                            AI workloads and content creation.
+                        </p>
+
+                        <div class="wishlist-bottom">
+
+                            <div>
+                                <strong>$799.99</strong>
+                                <span>In Stock</span>
+                            </div>
+
+                            <button>Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Item -->
+                <div class="wishlist-card">
+
+                    <button class="remove-btn">×</button>
+
+                    <div class="wishlist-image">
+                        <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80" alt="">
+                    </div>
+
+                    <div class="wishlist-content">
+
+                        <small>Monitor</small>
+
+                        <h2>Dell UltraSharp 27" 4K Monitor</h2>
+
+                        <div class="wishlist-rating">
+                            ★★★★★
+                            <span>(75 Reviews)</span>
+                        </div>
+
+                        <p>
+                            Premium professional display with ultra sharp
+                            colors and HDR support.
+                        </p>
+
+                        <div class="wishlist-bottom">
+
+                            <div>
+                                <strong>$419.99</strong>
+                                <span>Limited Stock</span>
+                            </div>
+
+                            <button>Add to Cart</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Wishlist Summary -->
+            <aside class="wishlist-summary">
+
+                <h3>Wishlist Summary</h3>
+
+                <div class="summary-row">
+                    <span>Saved Products</span>
+                    <strong>4</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Total Value</span>
+                    <strong>$3,588.97</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Available Items</span>
+                    <strong>3</strong>
+                </div>
+
+                <button class="wishlist-cart-btn">
+                    Add All To Cart
+                </button>
+
+                <button class="continue-shopping-btn">
+                    Continue Shopping
+                </button>
+
+            </aside>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

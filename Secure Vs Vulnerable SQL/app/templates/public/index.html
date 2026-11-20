@@ -1,0 +1,121 @@
+{% extends "layouts/public.html" %}
+{% block title %}Home | GOLIMAR Computer Store{% endblock %}
+
+
+{% block content %}
+
+<main class="container main-area">
+
+    <section class="hero-layout">
+
+        <section class="hero">
+            <div class="hero-text">
+                <span>NEW ARRIVAL</span>
+                <h2>Powerful Performance.<br>Unmatched Quality.</h2>
+                <p>Discover the latest computers and components built for performance and reliability.</p>
+                <button>Shop Now ›</button>
+            </div>
+
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='images/hero-computer.avif') }}" alt="Computer">
+            </div>
+
+            <div class="slider-dots">
+                <i></i>
+                <i class="active"></i>
+                <i></i>
+                <i></i>
+            </div>
+        </section>
+
+    </section>
+
+    <section class="feature-bar">
+        <div>
+            <span>
+                <svg class="feature-svg-icon" viewBox="0 0 24 24">
+                    <rect x="1" y="3" width="15" height="13" rx="2" ry="2" />
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                </svg>
+            </span>
+            <p><strong>Free Shipping</strong><small>On orders over $99</small></p>
+        </div>
+        <div>
+            <span>
+                <svg class="feature-svg-icon" viewBox="0 0 24 24">
+                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                    <path d="M21 3v5h-5" />
+                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                    <path d="M3 21v-5h5" />
+                </svg>
+            </span>
+            <p><strong>Easy Returns</strong><small>30-day return policy</small></p>
+        </div>
+        <div>
+            <span>
+                <svg class="feature-svg-icon" viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+            </span>
+            <p><strong>Secure Payments</strong><small>100% secure checkout</small></p>
+        </div>
+        <div>
+            <span>
+                <svg class="feature-svg-icon" viewBox="0 0 24 24">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                </svg>
+            </span>
+            <p><strong>Expert Support</strong><small>24/7 customer support</small></p>
+        </div>
+    </section>
+
+    <section class="products-section">
+
+        <div class="section-title">
+            <h2>Featured Products</h2>
+            <a href="{{ url_for('public.products') }}">View All ›</a>
+        </div>
+
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+
+                <a href="{{ url_for('public.product_detail', slug=product.slug) }}" class="product-image-link">
+                    <img src="{{ url_for('static', filename=product.image) if product.image else 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=500&q=80' }}" alt="{{ product.name }}">
+                </a>
+
+                <small>Hardware</small>
+
+                <h3>
+                    <a href="{{ url_for('public.product_detail', slug=product.slug) }}" class="product-title-link">
+                        {{ product.name }}
+                    </a>
+                </h3>
+
+                <strong>${{ "%.2f"|format(product.price) }}</strong>
+
+                <div class="rating">
+                    <span>★★★★★</span>
+                    <small>({{ 40 + (product.id * 7) % 90 }})</small>
+                    <button class="cart-btn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="20" r="1.5"></circle>
+                            <circle cx="18" cy="20" r="1.5"></circle>
+                            <path d="M3 4h2l2.2 10.5a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.6L21 8H7"></path>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

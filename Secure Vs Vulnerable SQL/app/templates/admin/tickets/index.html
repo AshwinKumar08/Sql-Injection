@@ -1,0 +1,207 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Support Tickets{% endblock %}
+
+{% block content %}
+
+    <div class="admin-container">
+
+        <section class="admin-header">
+
+            <div>
+                <span>Admin Panel</span>
+
+                <h1>Support Tickets</h1>
+
+                <p>
+                    Manage customer support requests, conversations and issue resolution.
+                </p>
+            </div>
+
+        </section>
+
+        {% include "partials/admin/alerts.html" %}
+
+        <form method="GET" action="{{ url_for('admin.tickets') }}" class="tickets-toolbar">
+
+            <div class="users-search">
+
+                <div class="search-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20L17 17"></path>
+                    </svg>
+                </div>
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ search or '' }}"
+                    placeholder="Search by ticket ID, customer, email or subject..."
+                >
+
+            </div>
+
+            <div class="tickets-filters">
+
+                <select name="status" onchange="this.form.submit()">
+                    <option value="all" {% if status == "all" %}selected{% endif %}>All Status</option>
+                    <option value="open" {% if status == "open" %}selected{% endif %}>Open</option>
+                    <option value="pending" {% if status == "pending" %}selected{% endif %}>Pending</option>
+                    <option value="closed" {% if status == "closed" %}selected{% endif %}>Closed</option>
+                </select>
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+            </div>
+
+        </form>
+
+        <section class="tickets-stats-grid">
+
+            <div class="tickets-mini-card">
+                <span class="ticket-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V8z"></path>
+                        <path d="M12 7v10"></path>
+                    </svg>
+
+                </span>
+
+                <div>
+                    <p>Total Tickets</p>
+                    <strong>{{ stats.total_tickets or 0 }}</strong>
+                </div>
+            </div>
+
+            <div class="tickets-mini-card">
+                <span class="mailbox-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 11V7a4 4 0 0 1 8 0v10"></path>
+                        <path d="M5 11h10l3 3v4H5z"></path>
+                        <path d="M8 15h2"></path>
+                    </svg>
+
+                </span>
+
+                <div>
+                    <p>Open</p>
+                    <strong>{{ stats.open_tickets or 0 }}</strong>
+                </div>
+            </div>
+
+            <div class="tickets-mini-card">
+                <span class="pending-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 2h12"></path>
+                        <path d="M6 22h12"></path>
+                        <path d="M8 2v6l4 4 4-4V2"></path>
+                        <path d="M8 22v-6l4-4 4 4v6"></path>
+                    </svg>
+
+                </span>
+
+                <div>
+                    <p>Pending</p>
+                    <strong>{{ stats.pending_tickets or 0 }}</strong>
+                </div>
+            </div>
+
+            <div class="tickets-mini-card">
+                <span class="status-icon">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+
+                </span>
+
+                <div>
+                    <p>Closed</p>
+                    <strong>{{ stats.closed_tickets or 0 }}</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="tickets-list">
+
+            {% for ticket in tickets %}
+
+                <article class="admin-card ticket-card">
+
+                    <div class="ticket-top">
+
+                        <div class="ticket-user">
+
+                            <div class="ticket-avatar">
+                                {{ ticket.user_name[0]|upper if ticket.user_name else "U" }}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    #TCK-{{ "%04d"|format(ticket.id) }} · {{ ticket.user_name or "Unknown User" }}
+                                </strong>
+
+                                <small>
+                                    {{ ticket.created_at }} · {{ ticket.subject }}
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <div class="ticket-status-group">
+
+                            <span class="badge {{ ticket.status }}">
+                                {{ ticket.status|capitalize }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="ticket-body">
+
+                        <p>
+                            {{ ticket.message }}
+                        </p>
+
+                    </div>
+
+                    <div class="ticket-footer">
+
+                        <div class="ticket-meta">
+                            <span>
+                                Last reply:
+                                {{ ticket.last_reply_at if ticket.last_reply_at else "No replies yet" }}
+                            </span>
+                        </div>
+
+                        <div class="ticket-actions">
+                            <a href="{{ url_for('admin.ticket_details', ticket_id=ticket.id) }}">View</a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% else %}
+
+                <div class="admin-card empty-card">
+                    <p>No tickets found.</p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </div>
+
+    {% include "partials/admin/delete-modal.html" %}
+
+{% endblock %}

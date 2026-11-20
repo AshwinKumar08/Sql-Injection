@@ -1,0 +1,55 @@
+{% if request.headers.get('X-SPA-Request') == 'true' %}
+    {% block content %}{% endblock %}
+{% else %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Golimar Store{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% if load_auth_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    {% endif %}
+
+    {% if load_product_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/product.css') }}">
+    {% endif %}
+
+    {% if load_dashboard_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    {% endif %}
+
+    {% if load_search_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}">
+    {% endif %}
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    {% if not hide_header %}
+        {% include "partials/header.html" %}
+    {% endif %}
+
+    {% if not hide_navbar %}
+        {% include "partials/navbar.html" %}
+    {% endif %}
+
+
+
+    {{ self.content() }}
+
+
+    {% if not hide_footer %}
+    {% include "partials/footer.html" %}
+    {% endif %}
+
+</body>
+</html>
+{% endif %}

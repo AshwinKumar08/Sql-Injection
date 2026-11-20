@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline | GOLIMAR Computer Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #0f172a;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-slate-100 p-6">
+    <div class="max-w-md w-full text-center space-y-8 bg-slate-900/50 border border-slate-800 p-8 rounded-2xl shadow-xl backdrop-blur-sm">
+        <div class="flex justify-center text-blue-500 animate-pulse">
+            <!-- Offline icon -->
+            <svg class="w-24 h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h2m-4-3.5a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zM3.055 11c-.507 1.72-.733 3.522-.733 5.392a8 8 0 0016 0c0-1.87-.226-3.673-.733-5.392M3.055 11a7.994 7.994 0 0113.89-4.305"></path>
+            </svg>
+        </div>
+        <div class="space-y-3">
+            <h1 class="text-3xl font-extrabold tracking-tight">No Connection</h1>
+            <p class="text-slate-400 text-sm">It looks like you're currently offline. Please check your internet connection and try again.</p>
+        </div>
+        <div class="pt-4">
+            <button onclick="window.location.reload()" class="w-full bg-blue-600 hover:bg-blue-500 active:scale-[0.98] transition-all text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-blue-500/20">
+                Retry Connection
+            </button>
+        </div>
+        <div class="text-xs text-slate-500">
+            Golimar Computer Store &copy; 2026
+        </div>
+    </div>
+</body>
+</html>

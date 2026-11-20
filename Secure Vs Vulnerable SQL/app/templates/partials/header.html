@@ -1,0 +1,72 @@
+<header class="top-header">
+    <div class="container header-content">
+
+        <a href="{{ url_for('public.home') }}" class="logo">
+            <div class="logo-box">⌁</div>
+            <div>
+                <h1>GOLI<span>MAR</span></h1>
+                <p>Computer Store</p>
+            </div>
+        </a>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search for products...">
+            <button class="category-select">All Categories</button>
+            <button class="search-btn">⌕</button>
+        </div>
+
+        <div class="header-actions">
+            {% if current_user.id %}
+
+            {% if current_user.is_admin == 1 %}
+
+                <a class="account" href="{{ url_for('admin.admin_home') }}">
+                    <span class="icon">🛡</span>
+
+                    <div>
+                        <strong>Admin Panel</strong>
+                        <small>{{ current_user.full_name }}</small>
+                    </div>
+                </a>
+
+            {% else %}
+
+                <a class="account" href="{{ url_for('public.user_dashboard') }}">
+                    <span class="icon">👤</span>
+
+                    <div>
+                        <strong>My Dashboard</strong>
+                        <small>{{ current_user.full_name }}</small>
+                    </div>
+                </a>
+
+            {% endif %}
+
+            {% else %}
+
+            <a class="account" href="{{ url_for('auth.login') }}">
+                <span class="icon">♡</span>
+
+                <div>
+                    <strong>My Account</strong>
+                    <small>Sign in / Register</small>
+                </div>
+            </a>
+
+        {% endif %}
+
+            <a class="action-icon" href="{{ url_for('public.wishlist') }}">
+                <span>♡</span>
+                <b>0</b>
+                <p>Wishlist</p>
+            </a>
+
+            <a class="action-icon" href="{{ url_for('public.cart') }}">
+                <span>🛒</span>
+                <b>0</b>
+                <p>Cart</p>
+            </a>
+        </div>
+
+    </div>
+</header>

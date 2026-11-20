@@ -1,0 +1,146 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}FAQ | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+<main class="faq-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>›</span>
+            <p>FAQ</p>
+        </div>
+
+        <section class="faq-hero">
+            <div class="faq-hero-content">
+                <span>HELP CENTER</span>
+                <h1>Frequently Asked Questions</h1>
+                <p>
+                    Find quick answers about orders, shipping, payments, returns,
+                    warranties and your GOLIMAR account.
+                </p>
+            </div>
+
+            <div class="faq-hero-card">
+                <strong>Need more help?</strong>
+                <p>Our support team is ready to help you with any question.</p>
+                <a href="support.html">Contact Support</a>
+            </div>
+        </section>
+
+        <section class="faq-search-box">
+            <input type="text" placeholder="Search questions...">
+            <button>Search</button>
+        </section>
+
+        <section class="faq-layout">
+
+            <aside class="faq-sidebar">
+                <h3>Categories</h3>
+
+                <a class="active" href="#">General</a>
+                <a href="#">Orders</a>
+                <a href="#">Shipping</a>
+                <a href="#">Payments</a>
+                <a href="#">Returns</a>
+                <a href="#">Warranty</a>
+                <a href="#">Account</a>
+            </aside>
+
+            <div class="faq-content">
+
+                <div class="faq-section">
+                    <h2>General Questions</h2>
+
+                    <div class="faq-item">
+                        <h3>What is GOLIMAR Computer Store?</h3>
+                        <p>
+                            GOLIMAR is a modern ecommerce store for computer hardware,
+                            laptops, accessories, networking devices and gaming products.
+                        </p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Do I need an account to place an order?</h3>
+                        <p>
+                            No, you can order as a guest. However, creating an account lets
+                            you track orders, save addresses and manage your wishlist.
+                        </p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Are all products original?</h3>
+                        <p>
+                            Yes, all products are sourced from trusted suppliers and official
+                            distributors.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-section">
+                    <h2>Orders & Shipping</h2>
+
+                    <div class="faq-item">
+                        <h3>How can I track my order?</h3>
+                        <p>
+                            You can track your order from the Track Order page using your
+                            order number and email address.
+                        </p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>How long does delivery take?</h3>
+                        <p>
+                            Standard delivery usually takes 2–5 business days depending on
+                            your location and selected shipping method.
+                        </p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Do you offer free shipping?</h3>
+                        <p>
+                            Yes, free shipping is available for selected orders above the
+                            minimum purchase amount.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-section">
+                    <h2>Payments & Returns</h2>
+
+                    <div class="faq-item">
+                        <h3>Which payment methods are accepted?</h3>
+                        <p>
+                            We accept major credit cards, PayPal, bank transfer and selected
+                            digital payment methods.
+                        </p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Can I return a product?</h3>
+                        <p>
+                            Yes, products can be returned within the return period if they
+                            meet our return policy conditions.
+                        </p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>When will I receive my refund?</h3>
+                        <p>
+                            Refunds are usually processed within 5–10 business days after the
+                            returned product has been inspected.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

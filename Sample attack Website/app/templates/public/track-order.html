@@ -1,0 +1,199 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Track Order | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="track-order-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>›</span>
+            <p>Track Order</p>
+        </div>
+
+        <!-- Hero -->
+        <section class="track-order-hero">
+
+            <div>
+                <span>ORDER TRACKING</span>
+
+                <h1>Track Your Order</h1>
+
+                <p>
+                    Enter your order ID and email address to check
+                    your shipment and delivery status.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Search Form -->
+        <section class="track-search-box">
+
+            <form class="track-form">
+
+                <div class="form-group">
+                    <label>Order ID</label>
+                    <input type="text" placeholder="Example: #NDX-1024">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="your@email.com">
+                </div>
+
+                <button type="submit">
+                    Track Order
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Result -->
+        <section class="track-result-box">
+
+            <!-- Top -->
+            <div class="track-order-top">
+
+                <div>
+                    <small>Order ID</small>
+                    <strong>#NDX-1024</strong>
+                </div>
+
+                <div>
+                    <small>Order Date</small>
+                    <strong>13 May 2026</strong>
+                </div>
+
+                <div>
+                    <small>Status</small>
+                    <span class="track-status shipping">
+                        Shipping
+                    </span>
+                </div>
+
+                <div>
+                    <small>Estimated Delivery</small>
+                    <strong>17 May 2026</strong>
+                </div>
+
+            </div>
+
+            <!-- Timeline -->
+            <div class="track-timeline">
+
+                <div class="track-step active">
+
+                    <div class="track-dot"></div>
+
+                    <div class="track-content">
+                        <h3>Order Confirmed</h3>
+                        <p>
+                            Your order has been successfully confirmed.
+                        </p>
+                        <small>13 May 2026 - 09:22</small>
+                    </div>
+
+                </div>
+
+                <div class="track-line active"></div>
+
+                <div class="track-step active">
+
+                    <div class="track-dot"></div>
+
+                    <div class="track-content">
+                        <h3>Processing Order</h3>
+                        <p>
+                            Warehouse team is preparing your products.
+                        </p>
+                        <small>14 May 2026 - 13:10</small>
+                    </div>
+
+                </div>
+
+                <div class="track-line active"></div>
+
+                <div class="track-step active">
+
+                    <div class="track-dot"></div>
+
+                    <div class="track-content">
+                        <h3>Shipping</h3>
+                        <p>
+                            Your package is currently on the way.
+                        </p>
+                        <small>15 May 2026 - 08:40</small>
+                    </div>
+
+                </div>
+
+                <div class="track-line"></div>
+
+                <div class="track-step">
+
+                    <div class="track-dot"></div>
+
+                    <div class="track-content">
+                        <h3>Delivered</h3>
+                        <p>
+                            Package will be delivered soon.
+                        </p>
+                        <small>Estimated 17 May 2026</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Shipment -->
+        <section class="shipment-box">
+
+            <div class="shipment-header">
+                <h2>Shipment Details</h2>
+            </div>
+
+            <div class="shipment-grid">
+
+                <div class="shipment-card">
+
+                    <small>Courier</small>
+
+                    <strong>DHL Express</strong>
+
+                </div>
+
+                <div class="shipment-card">
+
+                    <small>Tracking Number</small>
+
+                    <strong>DHL-483920103</strong>
+
+                </div>
+
+                <div class="shipment-card">
+
+                    <small>Shipping Address</small>
+
+                    <strong>
+                        Musterstraße 12<br>
+                        Rostock, Germany
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

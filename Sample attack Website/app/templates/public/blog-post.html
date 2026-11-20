@@ -1,0 +1,414 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Blog Post | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+<main class="blog-post-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="/">Home</a>
+            <span>›</span>
+            <a href="/blog">Blog</a>
+            <span>›</span>
+            <p>Building The Ultimate Gaming Setup</p>
+        </div>
+
+        <!-- Hero -->
+        <section class="post-hero">
+
+            <div class="post-hero-image">
+                <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=1600&q=80" alt="Gaming Setup Hero">
+            </div>
+
+            <div class="post-hero-overlay">
+
+                <div class="post-category">
+                    Gaming Setup
+                </div>
+
+                <h1>
+                    Building The Ultimate Gaming Setup in 2026
+                </h1>
+
+                <p>
+                    Discover how to create a premium gaming environment with
+                    the perfect monitor, GPU, desk accessories and lighting.
+                </p>
+
+                <div class="post-meta">
+
+                    <div>
+                        <strong>Author</strong>
+                        <span>David Smith</span>
+                    </div>
+
+                    <div>
+                        <strong>Published</strong>
+                        <span>May 13, 2026</span>
+                    </div>
+
+                    <div>
+                        <strong>Reading Time</strong>
+                        <span>12 Min Read</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Layout -->
+        <section class="post-layout">
+
+            <!-- Content -->
+            <article class="post-content">
+
+                <div class="post-card">
+
+                    <p class="post-intro">
+                        A modern gaming setup is more than just a powerful computer.
+                        It combines performance, comfort, lighting, sound and
+                        productivity into one seamless experience.
+                    </p>
+
+                    <h2>Choosing The Right Gaming Monitor</h2>
+
+                    <p>
+                        Your monitor is one of the most important parts of the setup.
+                        High refresh rate displays with low response times provide
+                        smoother gameplay and improved reaction speed.
+                    </p>
+
+                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1400&q=80" alt="UltraSharp Gaming Monitor">
+
+                    <p>
+                        For competitive gaming, 240Hz and 360Hz monitors are becoming
+                        increasingly popular. Meanwhile, creators and immersive gamers
+                        often prefer ultrawide or OLED displays.
+                    </p>
+
+                    <blockquote>
+                        “A premium setup should feel comfortable for long gaming
+                        sessions while maintaining top-tier performance.”
+                    </blockquote>
+
+                    <h2>Desk & Lighting Setup</h2>
+
+                    <p>
+                        RGB lighting, clean cable management and ergonomic furniture
+                        can dramatically improve the visual experience and comfort
+                        of your gaming room.
+                    </p>
+
+                    <div class="post-gallery">
+
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80" alt="Ergonomic Desk">
+
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Mechanical Keyboard closeup">
+
+                    </div>
+
+                    <h2>Recommended Accessories</h2>
+
+                    <ul class="post-list">
+                        <li>Mechanical Keyboard with customizable switches</li>
+                        <li>Wireless gaming mouse with low latency</li>
+                        <li>Premium headset with spatial audio</li>
+                        <li>Monitor arm for better ergonomics</li>
+                        <li>Large RGB mouse pad and ambient lighting</li>
+                    </ul>
+
+                    <p>
+                        Investing in quality accessories improves not only gaming
+                        performance but also your daily comfort and productivity.
+                    </p>
+
+                </div>
+
+                <!-- Tags -->
+                <div class="post-tags">
+
+                    <a href="/blog">Gaming</a>
+                    <a href="/blog">Setup</a>
+                    <a href="/blog">Hardware</a>
+                    <a href="/blog">RGB</a>
+                    <a href="/blog">PC Build</a>
+
+                </div>
+
+                <!-- Author -->
+                <div class="post-author-box">
+
+                    <div class="post-author-avatar">
+                        DS
+                    </div>
+
+                    <div class="post-author-content">
+
+                        <span>Written by</span>
+
+                        <h3>David Smith</h3>
+
+                        <p>
+                            Technology writer focused on gaming hardware,
+                            PC builds, networking and modern productivity setups.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Comments -->
+                <div class="post-comments">
+
+                    <h2>Comments</h2>
+
+                    <div class="comment-item">
+
+                        <div class="comment-avatar">
+                            A
+                        </div>
+
+                        <div class="comment-content">
+
+                            <div class="comment-top">
+                                <strong>Alex Johnson</strong>
+                                <span>2 Hours Ago</span>
+                            </div>
+
+                            <p>
+                                Great article! The desk lighting recommendations
+                                were especially useful.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="comment-item">
+
+                        <div class="comment-avatar">
+                            M
+                        </div>
+
+                        <div class="comment-content">
+
+                            <div class="comment-top">
+                                <strong>Michael Lee</strong>
+                                <span>Yesterday</span>
+                            </div>
+
+                            <p>
+                                I recently upgraded to an OLED gaming monitor
+                                and the difference is incredible.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Leave a Comment -->
+                    <div class="add-comment-section" style="margin-top: 34px; padding-top: 28px; border-top: 1px solid #f1f5f9;">
+                        <h3 style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 20px;">Leave a Comment</h3>
+                        <form id="comment-form" style="display: flex; flex-direction: column; gap: 16px;">
+                            <div class="comment-form-group">
+                                <input type="text" id="comment-name" placeholder="Your Name" required style="width: 100%; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 12px 14px; font-size: 14px; outline: none; transition: all 0.2s;">
+                            </div>
+                            <div class="comment-form-group">
+                                <textarea id="comment-message" placeholder="Your Comment" rows="4" required style="width: 100%; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 12px 14px; font-size: 14px; outline: none; transition: all 0.2; resize: vertical;"></textarea>
+                            </div>
+                            <button type="submit" class="submit-comment-btn" style="width: fit-content; border: none; background: linear-gradient(135deg, #0877f2, #1d4ed8); color: white; padding: 12px 28px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(8, 119, 242, 0.15); transition: all 0.2s;">Submit Comment</button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- Sidebar -->
+            <aside class="post-sidebar">
+
+                <div class="sidebar-box">
+
+                    <h3>Search</h3>
+
+                    <div class="sidebar-search">
+                        <input type="text" placeholder="Search articles...">
+                        <button aria-label="Search button">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="search-icon-svg" style="width: 18px; height: 18px; display: block; margin: auto;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="sidebar-box">
+
+                    <h3>Categories</h3>
+
+                    <a href="/blog">Gaming</a>
+                    <a href="/blog">Hardware</a>
+                    <a href="/blog">Networking</a>
+                    <a href="/blog">AI</a>
+                    <a href="/blog">Productivity</a>
+
+                </div>
+
+                <div class="sidebar-box">
+
+                    <h3>Related Posts</h3>
+
+                    <div class="related-post">
+
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=80" alt="GPU graphics chip">
+
+                        <div>
+                            <strong><a href="/blog-post" class="sidebar-post-link">Choosing The Right GPU</a></strong>
+                            <span>May 2026</span>
+                        </div>
+
+                    </div>
+
+                    <div class="related-post">
+
+                        <img src="https://images.unsplash.com/photo-1520869562399-e772f042f422?auto=format&fit=crop&w=400&q=80" alt="Wi-Fi Router router">
+
+                        <div>
+                            <strong><a href="/blog-post" class="sidebar-post-link">Understanding Wi-Fi 7</a></strong>
+                            <span>May 2026</span>
+                        </div>
+
+                    </div>
+
+                    <div class="related-post">
+
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=80" alt="Developer Workstation desk">
+
+                        <div>
+                            <strong><a href="/blog-post" class="sidebar-post-link">Workstation Setup Guide</a></strong>
+                            <span>May 2026</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="sidebar-box sidebar-newsletter-box">
+
+                    <h3>Newsletter</h3>
+
+                    <p>
+                        Subscribe to receive weekly technology updates and guides.
+                    </p>
+
+                    <input type="email" placeholder="Your email">
+
+                    <button class="subscribe-btn">
+                        Subscribe
+                    </button>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+(function() {
+    const commentForm = document.getElementById('comment-form');
+    const commentName = document.getElementById('comment-name');
+    const commentMessage = document.getElementById('comment-message');
+    const commentsList = document.querySelector('.post-comments');
+    const searchInput = document.querySelector('.sidebar-search input');
+    const searchBtn = document.querySelector('.sidebar-search button');
+    const subscribeBtn = document.querySelector('.sidebar-newsletter-box .subscribe-btn');
+    const emailInput = document.querySelector('.sidebar-newsletter-box input[type="email"]');
+    const newsletterBox = document.querySelector('.sidebar-newsletter-box');
+
+    // Handle Comment Submission
+    if (commentForm && commentsList) {
+        commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = commentName.value.trim();
+            const message = commentMessage.value.trim();
+
+            if (!name || !message) return;
+
+            // Create new comment element
+            const newComment = document.createElement('div');
+            newComment.className = 'comment-item page-transition';
+            newComment.style.animation = 'slideUp 0.3s ease-out forwards';
+            
+            // Get initials
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+
+            newComment.innerHTML = `
+                <div class="comment-avatar">
+                    ${initials || 'U'}
+                </div>
+                <div class="comment-content">
+                    <div class="comment-top">
+                        <strong>${name}</strong>
+                        <span>Just Now</span>
+                    </div>
+                    <p>${message}</p>
+                </div>
+            `;
+
+            // Insert new comment before the comment form section
+            const formSection = document.querySelector('.add-comment-section');
+            commentsList.insertBefore(newComment, formSection);
+
+            // Reset inputs
+            commentName.value = '';
+            commentMessage.value = '';
+        });
+    }
+
+    // Handle Sidebar Search Redirect
+    if (searchInput) {
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const q = searchInput.value.trim();
+                window.location.href = `/blog?search=${encodeURIComponent(q)}`;
+            }
+        });
+    }
+
+    if (searchBtn && searchInput) {
+        searchBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const q = searchInput.value.trim();
+            window.location.href = `/blog?search=${encodeURIComponent(q)}`;
+        });
+    }
+
+    // Newsletter subscription simulation
+    if (subscribeBtn && emailInput && newsletterBox) {
+        subscribeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+            if (email && email.includes('@')) {
+                newsletterBox.innerHTML = `
+                    <div style="text-align: center; color: #10b981; font-weight: 700; padding: 20px 0;" class="page-transition">
+                        <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px; display: block; color: #10b981;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <h4 style="color: #0f172a; margin-bottom: 8px;">Subscribed!</h4>
+                        <p style="font-size: 13px; color: #64748b;">You're now on our mailing list.</p>
+                    </div>
+                `;
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+    }
+})();
+</script>
+
+{% endblock %}

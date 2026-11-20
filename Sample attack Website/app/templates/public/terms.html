@@ -1,0 +1,142 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Terms & Conditions | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="terms-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="{{ url_for('public.home') }}">Home</a>
+            <span>›</span>
+            <p>Terms & Conditions</p>
+        </div>
+
+        <section class="terms-hero">
+            <span>LEGAL INFORMATION</span>
+            <h1>Terms & Conditions</h1>
+            <p>
+                Please read these terms carefully before using GOLIMAR Computer Store
+                or placing an order through our website.
+            </p>
+        </section>
+
+        <section class="terms-layout">
+
+            <aside class="terms-sidebar">
+                <h3>On this page</h3>
+                <a class="active" href="#">Overview</a>
+                <a href="#">Orders</a>
+                <a href="#">Payments</a>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+                <a href="#">Warranty</a>
+                <a href="#">Account</a>
+                <a href="#">Limitations</a>
+            </aside>
+
+            <div class="terms-content">
+
+                <div class="terms-card">
+                    <h2>1. Overview</h2>
+                    <p>
+                        These Terms & Conditions apply to all visitors, customers and users
+                        of the GOLIMAR Computer Store website. By accessing our website or
+                        placing an order, you agree to follow these terms.
+                    </p>
+                </div>
+
+                <div class="terms-card">
+                    <h2>2. Products & Availability</h2>
+                    <p>
+                        We aim to keep product information, prices and availability accurate.
+                        However, stock levels may change without prior notice. If a product is
+                        unavailable after purchase, we may offer a replacement, refund or order
+                        cancellation.
+                    </p>
+                </div>
+
+                <div class="terms-card">
+                    <h2>3. Orders</h2>
+                    <p>
+                        After placing an order, you will receive an order confirmation. This
+                        confirmation does not guarantee final acceptance of the order. We reserve
+                        the right to cancel orders in case of incorrect pricing, suspected fraud
+                        or unavailable products.
+                    </p>
+                </div>
+
+                <div class="terms-card">
+                    <h2>4. Payments</h2>
+                    <p>
+                        All payments must be completed using the available payment methods shown
+                        during checkout. Orders are processed only after payment has been confirmed
+                        successfully.
+                    </p>
+                </div>
+
+                <div class="terms-card">
+                    <h2>5. Shipping & Delivery</h2>
+                    <p>
+                        Delivery times are estimates and may vary depending on location, courier
+                        service and product availability. GOLIMAR is not responsible for delays
+                        caused by shipping providers or external circumstances.
+                    </p>
+                </div>
+
+                <div class="terms-card">
+                    <h2>6. Returns & Refunds</h2>
+                    <p>
+                        Products may be returned within the allowed return period if they meet our
+                        return conditions. Returned products must be complete, unused where required,
+                        and include original packaging and accessories.
+                    </p>
+                </div>
+
+                <div class="terms-card">
+                    <h2>7. Warranty</h2>
+                    <p>
+                        Warranty coverage depends on the product type and manufacturer policy.
+                        Warranty does not cover physical damage, misuse, unauthorized repairs or
+                        normal wear and tear.
+                    </p>
+                </div>
+
+                <div class="terms-card">
+                    <h2>8. User Account</h2>
+                    <p>
+                        You are responsible for keeping your account information secure. Any activity
+                        performed through your account is your responsibility. Please contact support
+                        immediately if you suspect unauthorized access.
+                    </p>
+                </div>
+
+                <div class="terms-card">
+                    <h2>9. Limitation of Liability</h2>
+                    <p>
+                        GOLIMAR is not liable for indirect damages, data loss, business interruption
+                        or losses caused by improper product use, third-party services or customer
+                        configuration errors.
+                    </p>
+                </div>
+
+                <div class="terms-update-box">
+                    <div>
+                        <span>Last Updated</span>
+                        <strong>May 2026</strong>
+                    </div>
+
+                    <a href="contact.html">Contact Us</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

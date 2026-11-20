@@ -1,0 +1,165 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Cart | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="cart-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="{{ url_for('public.home') }}">Home</a>
+            <span>›</span>
+            <p>Shopping Cart</p>
+        </div>
+
+        <div class="cart-header">
+            <div>
+                <h1>Shopping Cart</h1>
+                <p>Review your selected products before checkout.</p>
+            </div>
+
+            <a href="{{ url_for('public.products') }}" class="continue-link">
+                Continue Shopping
+            </a>
+        </div>
+
+        <section class="cart-layout">
+
+            <!-- Cart Items -->
+            <div class="cart-items">
+
+                <div class="cart-item">
+
+                    <div class="cart-product-image">
+                        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80" alt="">
+                    </div>
+
+                    <div class="cart-product-info">
+                        <small>Laptop</small>
+                        <h2>ASUS ROG Strix G16 Gaming Laptop</h2>
+                        <p>32GB RAM / 1TB SSD / RTX Graphics</p>
+
+                        <button class="remove-cart-item">
+                            Remove
+                        </button>
+                    </div>
+
+                    <div class="cart-quantity">
+                        <button>-</button>
+                        <input type="text" value="1">
+                        <button>+</button>
+                    </div>
+
+                    <div class="cart-price">
+                        <strong>$1,299.99</strong>
+                    </div>
+
+                </div>
+
+                <div class="cart-item">
+
+                    <div class="cart-product-image">
+                        <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=600&q=80" alt="">
+                    </div>
+
+                    <div class="cart-product-info">
+                        <small>Graphics Card</small>
+                        <h2>NVIDIA GeForce RTX 4070 Ti</h2>
+                        <p>Next-generation GPU for gaming and creative work.</p>
+
+                        <button class="remove-cart-item">
+                            Remove
+                        </button>
+                    </div>
+
+                    <div class="cart-quantity">
+                        <button>-</button>
+                        <input type="text" value="1">
+                        <button>+</button>
+                    </div>
+
+                    <div class="cart-price">
+                        <strong>$799.99</strong>
+                    </div>
+
+                </div>
+
+                <div class="cart-item">
+
+                    <div class="cart-product-image">
+                        <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80" alt="">
+                    </div>
+
+                    <div class="cart-product-info">
+                        <small>Monitor</small>
+                        <h2>Dell UltraSharp 27" 4K Monitor</h2>
+                        <p>Professional display with sharp colors and HDR support.</p>
+
+                        <button class="remove-cart-item">
+                            Remove
+                        </button>
+                    </div>
+
+                    <div class="cart-quantity">
+                        <button>-</button>
+                        <input type="text" value="1">
+                        <button>+</button>
+                    </div>
+
+                    <div class="cart-price">
+                        <strong>$419.99</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Cart Summary -->
+            <aside class="cart-summary">
+
+                <h3>Order Summary</h3>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong>$2,519.97</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <strong>Free</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Discount</span>
+                    <strong>-$0.00</strong>
+                </div>
+
+                <div class="coupon-box">
+                    <input type="text" placeholder="Coupon code">
+                    <button>Apply</button>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <strong>$2,519.97</strong>
+                </div>
+
+                <button class="checkout-btn">
+                    <a href="{{ url_for('public.checkout') }}">Proceed to Checkout</a>
+                </button>
+
+                <button class="clear-cart-btn">
+                    Clear Cart
+                </button>
+
+            </aside>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

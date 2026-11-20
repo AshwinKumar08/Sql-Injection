@@ -1,0 +1,217 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Products | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="shop-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="/">Home</a>
+            <span>&rsaquo;</span>
+            <p>Products</p>
+        </div>
+
+        <div class="shop-header">
+            <div>
+                <h1>Computer Products</h1>
+                <p>Find laptops, PCs, components and accessories.</p>
+            </div>
+
+            <select id="sort-select">
+                <option value="latest">Sort by Latest</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+                <option value="best-rated">Best Rated</option>
+            </select>
+        </div>
+
+        <div class="shop-layout">
+
+            <!-- Filters -->
+            <aside class="shop-sidebar">
+
+                <div class="filter-box">
+                    <h3>Categories</h3>
+
+                    <label><input type="checkbox" name="category" value="laptops"> Laptops</label>
+                    <label><input type="checkbox" name="category" value="desktops"> Desktops</label>
+                    <label><input type="checkbox" name="category" value="components"> Components</label>
+                    <label><input type="checkbox" name="category" value="monitors"> Monitors</label>
+                    <label><input type="checkbox" name="category" value="accessories"> Accessories</label>
+                    <label><input type="checkbox" name="category" value="networking"> Networking</label>
+                </div>
+
+                <div class="filter-box">
+                    <h3>Price Range</h3>
+
+                    <label><input type="radio" name="price" value="under-100"> Under $100</label>
+                    <label><input type="radio" name="price" value="100-500"> $100 - $500</label>
+                    <label><input type="radio" name="price" value="500-1000"> $500 - $1000</label>
+                    <label><input type="radio" name="price" value="over-1000"> Over $1000</label>
+                    <button type="button" class="clear-price-btn" style="display: block; font-size: 11px; color: #2563eb; background: none; border: none; padding: 0; margin-top: 8px; cursor: pointer; text-decoration: underline; text-align: left;">Clear Price Filter</button>
+                </div>
+
+                <div class="filter-box">
+                    <h3>Brands</h3>
+
+                    <label><input type="checkbox" name="brand" value="asus"> ASUS</label>
+                    <label><input type="checkbox" name="brand" value="dell"> Dell</label>
+                    <label><input type="checkbox" name="brand" value="lenovo"> Lenovo</label>
+                    <label><input type="checkbox" name="brand" value="logitech"> Logitech</label>
+                    <label><input type="checkbox" name="brand" value="razer"> Razer</label>
+                </div>
+
+            </aside>
+
+            <!-- Products -->
+            <section class="shop-products">
+                {% for product in products %}
+                <div class="product-card" 
+                     data-id="{{ product.id }}" 
+                     data-category="{{ product.category_group }}" 
+                     data-brand="{{ product.brand }}" 
+                     data-price="{{ product.price }}">
+                    <a href="{{ url_for('public.product_detail', slug=product.slug) }}" class="product-image-link">
+                        <div class="product-image">
+                            <img src="{{ url_for('static', filename=product.image) if product.image else 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=500&q=80' }}" alt="{{ product.name }}">
+                        </div>
+                    </a>
+                    <small>{{ product.category_name or 'Hardware' }}</small>
+                    <h3>
+                        <a href="{{ url_for('public.product_detail', slug=product.slug) }}" class="product-title-link">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+                    <p>{{ product.description }}</p>
+                    <strong>${{ "%.2f"|format(product.price) }}</strong>
+                    <button class="cart-btn">Add to Cart</button>
+                </div>
+                {% endfor %}
+                
+                <div class="no-products-message" style="display: none; grid-column: 1 / -1; text-align: center; padding: 64px 16px; color: #64748b;">
+                    <span style="font-size: 48px; display: block; margin-bottom: 16px;">🔍</span>
+                    <h3 style="font-size: 18px; font-weight: bold; color: #1e293b;">No products found</h3>
+                    <p style="margin-top: 8px;">Try adjusting your categories, brands, or price filters.</p>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script>
+(function() {
+    const categories = document.querySelectorAll('input[name="category"]');
+    const priceRadios = document.querySelectorAll('input[name="price"]');
+    const brands = document.querySelectorAll('input[name="brand"]');
+    const clearPriceBtn = document.querySelector('.clear-price-btn');
+    const sortSelect = document.getElementById('sort-select');
+    const productsContainer = document.querySelector('.shop-products');
+    const noProductsMsg = document.querySelector('.no-products-message');
+
+    function filterAndSortProducts() {
+        if (!productsContainer) return;
+        
+        // 1. Gather active filters
+        const activeCategories = Array.from(categories)
+            .filter(c => c.checked)
+            .map(c => c.value);
+            
+        const activeBrands = Array.from(brands)
+            .filter(b => b.checked)
+            .map(b => b.value);
+            
+        let activePriceRange = null;
+        priceRadios.forEach(r => {
+            if (r.checked) activePriceRange = r.value;
+        });
+
+        // 2. Filter products
+        const cards = Array.from(productsContainer.querySelectorAll('.product-card'));
+        let visibleCount = 0;
+        
+        cards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            const brand = card.getAttribute('data-brand');
+            const price = parseFloat(card.getAttribute('data-price')) || 0;
+
+            const categoryMatch = activeCategories.length === 0 || activeCategories.includes(cat);
+            const brandMatch = activeBrands.length === 0 || activeBrands.includes(brand);
+            
+            let priceMatch = true;
+            if (activePriceRange === 'under-100') {
+                priceMatch = price < 100;
+            } else if (activePriceRange === '100-500') {
+                priceMatch = price >= 100 && price <= 500;
+            } else if (activePriceRange === '500-1000') {
+                priceMatch = price >= 500 && price <= 1000;
+            } else if (activePriceRange === 'over-1000') {
+                priceMatch = price > 1000;
+            }
+
+            if (categoryMatch && brandMatch && priceMatch) {
+                card.style.display = 'block';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        // 3. Show/hide empty state message
+        if (noProductsMsg) {
+            noProductsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+    }
+
+    // Bind event listeners to filters
+    categories.forEach(c => c.addEventListener('change', filterAndSortProducts));
+    brands.forEach(b => b.addEventListener('change', filterAndSortProducts));
+    priceRadios.forEach(r => r.addEventListener('change', filterAndSortProducts));
+
+    if (clearPriceBtn) {
+        clearPriceBtn.addEventListener('click', () => {
+            priceRadios.forEach(r => r.checked = false);
+            filterAndSortProducts();
+        });
+    }
+
+    // Sorting functionality
+    if (sortSelect && productsContainer) {
+        sortSelect.addEventListener('change', () => {
+            const cards = Array.from(productsContainer.querySelectorAll('.product-card'));
+            const val = sortSelect.value;
+            
+            cards.sort((a, b) => {
+                const priceA = parseFloat(a.getAttribute('data-price')) || 0;
+                const priceB = parseFloat(b.getAttribute('data-price')) || 0;
+                const idA = parseInt(a.getAttribute('data-id')) || 0;
+                const idB = parseInt(b.getAttribute('data-id')) || 0;
+                
+                if (val === 'low-high') {
+                    return priceA - priceB;
+                } else if (val === 'high-low') {
+                    return priceB - priceA;
+                } else if (val === 'best-rated') {
+                    const ratingA = 40 + (idA * 7) % 90;
+                    const ratingB = 40 + (idB * 7) % 90;
+                    return ratingB - ratingA;
+                } else {
+                    return idB - idA;
+                }
+            });
+
+            cards.forEach(card => productsContainer.appendChild(card));
+        });
+    }
+    
+    // Initial run
+    filterAndSortProducts();
+})();
+</script>
+
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Edit Slider{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <section class="admin-header">
+
+        <div>
+            <span>Admin Panel</span>
+            <h1>Edit Slider</h1>
+            <p>Update homepage hero slider details, image, or active status.</p>
+        </div>
+
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin.sliders') }}" class="btn btn-light">
+                Back to Sliders
+            </a>
+        </div>
+
+    </section>
+
+    {% include "partials/admin/alerts.html" %}
+
+    <section class="add-product-wrapper">
+
+        <form
+            action="{{ url_for('admin.edit_slider', slider_id=slider.id) }}"
+            method="POST"
+            enctype="multipart/form-data"
+            class="admin-card add-product-form"
+        >
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Slider Information</h2>
+                    <p>Edit the slider details below</p>
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Title</label>
+                    <input
+                        type="text"
+                        name="title"
+                        value="{{ slider.title }}"
+                        placeholder="Example: New Season Arrivals"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label>Subtitle / Description</label>
+                    <textarea name="subtitle" placeholder="Write slider description...">{{ slider.subtitle or '' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Button Text</label>
+                    <input
+                        type="text"
+                        name="button_text"
+                        value="{{ slider.button_text or '' }}"
+                        placeholder="Example: Shop Now"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Button Link</label>
+                    <input
+                        type="text"
+                        name="button_link"
+                        value="{{ slider.button_link or '' }}"
+                        placeholder="Example: /products/asus-rog-strix-g16"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Order / Position number</label>
+                    <input
+                        type="number"
+                        name="sort_order"
+                        min="0"
+                        value="{{ slider.sort_order }}"
+                        placeholder="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+
+                    <select name="status" required>
+                        <option value="1" {% if slider.status == 1 %}selected{% endif %}>Active</option>
+                        <option value="0" {% if slider.status == 0 %}selected{% endif %}>Inactive</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>Slider Image</label>
+
+                    {% if slider.image %}
+
+                        <div class="current-product-image">
+                            <img
+                                src="/static/{{ slider.image }}"
+                                alt="{{ slider.title }}"
+                                style="max-height: 200px; width: auto; object-fit: contain; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 12px; display: block;"
+                            >
+
+                            <div>
+                                <strong>Current Image</strong>
+                                <p>You can upload a new image to replace it, or leave it blank to keep the current one.</p>
+                            </div>
+                        </div>
+
+                    {% endif %}
+
+                    <div class="product-upload-box">
+
+                        <div class="upload-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 16V4"></path>
+                                <path d="M7 9l5-5 5 5"></path>
+                                <path d="M5 20h14"></path>
+                            </svg>
+
+                        </div>
+
+                        <h3>Upload new slider image</h3>
+
+                        <p>
+                            PNG, JPG or WEBP up to 5MB
+                        </p>
+
+                        <input
+                            type="file"
+                            name="image"
+                            accept=".png,.jpg,.jpeg,.webp"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+                <a href="{{ url_for('admin.sliders') }}" class="btn btn-light">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Slider
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

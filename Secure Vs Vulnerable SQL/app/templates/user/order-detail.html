@@ -1,0 +1,237 @@
+{% extends "layouts/user.html" %}
+
+{% block title %}
+Order Detail | GOLIMAR Computer Store
+{% endblock %}
+
+{% block breadcrumb_title %}
+Order Detail
+{% endblock %}
+
+{% block content %}
+
+            <!-- Content -->
+            <section class="dashboard-content">
+
+                <!-- Header -->
+                <div class="order-detail-header">
+
+                    <div>
+                        <span>ORDER DETAILS</span>
+                        <h1>Order #NDX-1024</h1>
+                        <p>
+                            View detailed information about your purchase and shipment.
+                        </p>
+                    </div>
+
+                    <div class="order-header-actions">
+                        <button>Download Invoice</button>
+                        <button class="secondary">Track Order</button>
+                    </div>
+
+                </div>
+
+                <!-- Status -->
+                <div class="order-status-timeline">
+
+                    <div class="timeline-item active">
+                        <div class="timeline-dot"></div>
+                        <strong>Order Placed</strong>
+                        <small>01 May 2026</small>
+                    </div>
+
+                    <div class="timeline-line active"></div>
+
+                    <div class="timeline-item active">
+                        <div class="timeline-dot"></div>
+                        <strong>Processing</strong>
+                        <small>02 May 2026</small>
+                    </div>
+
+                    <div class="timeline-line active"></div>
+
+                    <div class="timeline-item active">
+                        <div class="timeline-dot"></div>
+                        <strong>Shipping</strong>
+                        <small>04 May 2026</small>
+                    </div>
+
+                    <div class="timeline-line"></div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <strong>Delivered</strong>
+                        <small>Estimated 07 May</small>
+                    </div>
+
+                </div>
+
+                <!-- Layout -->
+                <div class="order-detail-layout">
+
+                    <!-- Left -->
+                    <div class="order-detail-main">
+
+                        <!-- Products -->
+                        <div class="dashboard-box">
+
+                            <div class="box-header">
+                                <h2>Ordered Products</h2>
+                            </div>
+
+                            <div class="order-detail-products">
+
+                                <div class="detail-product">
+
+                                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=400&q=80" alt="">
+
+                                    <div class="detail-product-info">
+
+                                        <h3>ASUS ROG Strix G16 Gaming Laptop</h3>
+
+                                        <p>
+                                            32GB RAM / 1TB SSD / RTX Graphics
+                                        </p>
+
+                                        <div class="detail-product-meta">
+                                            <span>Qty: 1</span>
+                                            <strong>$1,299.99</strong>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="detail-product">
+
+                                    <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=400&q=80" alt="">
+
+                                    <div class="detail-product-info">
+
+                                        <h3>NVIDIA GeForce RTX 4070 Ti</h3>
+
+                                        <p>
+                                            12GB GDDR6X Graphics Card
+                                        </p>
+
+                                        <div class="detail-product-meta">
+                                            <span>Qty: 1</span>
+                                            <strong>$799.99</strong>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Shipping -->
+                        <div class="dashboard-box">
+
+                            <div class="box-header">
+                                <h2>Shipping Address</h2>
+                            </div>
+
+                            <div class="shipping-address-box">
+
+                                <strong>Elshan User</strong>
+
+                                <p>
+                                    Musterstraße 12<br>
+                                    18055 Rostock<br>
+                                    Germany
+                                </p>
+
+                                <span>+49 381 000 000</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Right -->
+                    <aside class="order-summary-sidebar">
+
+                        <div class="dashboard-box">
+
+                            <div class="box-header">
+                                <h2>Payment Summary</h2>
+                            </div>
+
+                            <div class="summary-list">
+
+                                <div class="summary-item">
+                                    <span>Subtotal</span>
+                                    <strong>$2,099.98</strong>
+                                </div>
+
+                                <div class="summary-item">
+                                    <span>Shipping</span>
+                                    <strong>Free</strong>
+                                </div>
+
+                                <div class="summary-item">
+                                    <span>Tax</span>
+                                    <strong>$0.00</strong>
+                                </div>
+
+                                <div class="summary-item total">
+                                    <span>Total</span>
+                                    <strong>$2,099.98</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-box">
+
+                            <div class="box-header">
+                                <h2>Payment Method</h2>
+                            </div>
+
+                            <div class="payment-method-box">
+
+                                <div class="payment-card-icon">
+                                    💳
+                                </div>
+
+                                <div>
+                                    <strong>Credit Card</strong>
+                                    <p>Visa ending in 4582</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-box">
+
+                            <div class="box-header">
+                                <h2>Need Help?</h2>
+                            </div>
+
+                            <div class="support-box">
+
+                                <p>
+                                    Have questions about your order or shipment?
+                                </p>
+
+                                <button>
+                                    Contact Support
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+{% endblock %}

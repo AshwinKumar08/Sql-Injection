@@ -1,0 +1,180 @@
+{% extends "layouts/user.html" %}
+
+{% block title %}
+Addresses | GOLIMAR Computer Store
+{% endblock %}
+
+{% block breadcrumb_title %}
+Addresses
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-content">
+
+    <div class="addresses-header">
+        <div>
+            <span>ADDRESSES</span>
+            <h1>My Addresses</h1>
+            <p>Manage your shipping and billing addresses.</p>
+        </div>
+
+        <a href="#addressForm" class="add-address-btn">
+            Add New Address
+        </a>
+    </div>
+
+    <div class="addresses-grid">
+
+        {% if addresses %}
+
+            {% for address in addresses %}
+
+                <div class="address-box {% if address.is_default %}default{% endif %}">
+
+                    <div class="address-top">
+                        <div>
+                            <h2>{{ address.title }}</h2>
+                            <span>
+                                {% if address.is_default %}
+                                    Default Shipping
+                                {% else %}
+                                    Saved Address
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        {% if address.is_default %}
+                            <b>Default</b>
+                        {% endif %}
+                    </div>
+
+                    <div class="address-content">
+                        <strong>{{ address.full_name }}</strong>
+
+                        <p>
+                            {{ address.street_address }}<br>
+                            {{ address.postal_code }} {{ address.city }}<br>
+                            {{ address.country }}
+                        </p>
+
+                        {% if address.phone %}
+                            <small>Phone: {{ address.phone }}</small>
+                        {% endif %}
+                    </div>
+
+                    <div class="address-actions">
+
+                        {% if not address.is_default %}
+                            <form action="{{ url_for('public.set_default_address', address_id=address.id) }}" method="POST">
+                                <button type="submit">
+                                    Set Default
+                                </button>
+                            </form>
+                        {% endif %}
+
+                        <form action="{{ url_for('public.delete_address', address_id=address.id) }}" method="POST">
+                            <button type="submit" class="delete">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="address-empty-box">
+                <h2>No addresses yet</h2>
+                <p>Add your first shipping or billing address.</p>
+            </div>
+
+        {% endif %}
+
+        <div class="address-add-box">
+            <div class="add-icon">+</div>
+
+            <h2>Add New Address</h2>
+
+            <p>
+                Add a new delivery or billing address for future orders.
+            </p>
+
+            <a href="#addressForm">
+                Add Address
+            </a>
+        </div>
+
+    </div>
+
+    <div id="addressForm" class="dashboard-box address-form-box">
+
+        <div class="box-header">
+            <h2>Add Address</h2>
+        </div>
+
+        <form action="{{ url_for('public.store_address') }}" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Address Title</label>
+                    <input name="title" type="text" placeholder="Home, Office, Billing..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input name="full_name" type="text" placeholder="Full name" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Street Address</label>
+                    <input name="street_address" type="text" placeholder="Street name and house number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>City</label>
+                    <input name="city" type="text" placeholder="Rostock" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Postal Code</label>
+                    <input name="postal_code" type="text" placeholder="18055" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Country</label>
+                    <select name="country" required>
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="Italy">Italy</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input name="phone" type="text" placeholder="+49 ...">
+                </div>
+
+            </div>
+
+            <label class="default-checkbox">
+                <input name="is_default" type="checkbox" value="1">
+                Set as default shipping address
+            </label>
+
+            <button type="submit" class="save-address-btn">
+                Save Address
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

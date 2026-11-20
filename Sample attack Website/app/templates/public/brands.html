@@ -1,0 +1,110 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Brand Detail | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="brands-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="{{ url_for('public.home') }}">Home</a>
+            <span>›</span>
+            <p>Brands</p>
+        </div>
+
+        <section class="brands-hero">
+            <div>
+                <span>TOP BRANDS</span>
+                <h1>Shop by Brand</h1>
+                <p>
+                    Explore premium computer hardware brands and find the best products
+                    from trusted manufacturers.
+                </p>
+            </div>
+        </section>
+
+        <section class="brands-toolbar">
+
+            <div class="brands-search">
+                <input type="text" placeholder="Search brand...">
+                <button>Search</button>
+            </div>
+
+            <select>
+                <option>All Categories</option>
+                <option>Laptops</option>
+                <option>Components</option>
+                <option>Monitors</option>
+                <option>Accessories</option>
+                <option>Networking</option>
+            </select>
+
+        </section>
+
+        <section class="brands-grid">
+
+            <a href="{{ url_for('public.brand_detail') }}" class="brand-card">
+                <div class="brand-logo">ASUS</div>
+                <h2>ASUS</h2>
+                <p>Gaming laptops, motherboards, monitors and accessories.</p>
+                <span>128 Products</span>
+            </a>
+
+            <a href="{{ url_for('public.brand_detail') }}" class="brand-card">
+                <div class="brand-logo">MSI</div>
+                <h2>MSI</h2>
+                <p>High-performance gaming hardware and creator devices.</p>
+                <span>94 Products</span>
+            </a>
+
+            <a href="{{ url_for('public.brand_detail') }}" class="brand-card">
+                <div class="brand-logo">DELL</div>
+                <h2>Dell</h2>
+                <p>Professional laptops, workstations and premium monitors.</p>
+                <span>76 Products</span>
+            </a>
+
+            <a href="{{ url_for('public.brand_detail') }}" class="brand-card">
+                <div class="brand-logo">NV</div>
+                <h2>NVIDIA</h2>
+                <p>Graphics cards, GPUs and AI performance hardware.</p>
+                <span>52 Products</span>
+            </a>
+
+            <a href="{{ url_for('public.brand_detail') }}" class="brand-card">
+                <div class="brand-logo">INTEL</div>
+                <h2>Intel</h2>
+                <p>Processors, chipsets and high-speed computing technology.</p>
+                <span>61 Products</span>
+            </a>
+
+            <a href="{{ url_for('public.brand_detail') }}" class="brand-card">
+                <div class="brand-logo">AMD</div>
+                <h2>AMD</h2>
+                <p>Ryzen processors, Radeon graphics and gaming platforms.</p>
+                <span>58 Products</span>
+            </a>
+
+            <a href="{{ url_for('public.brand_detail') }}" class="brand-card">
+                <div class="brand-logo">LG</div>
+                <h2>LG</h2>
+                <p>UltraWide monitors, OLED displays and productivity screens.</p>
+                <span>37 Products</span>
+            </a>
+
+            <a href="{{ url_for('public.brand_detail') }}" class="brand-card">
+                <div class="brand-logo">RAZER</div>
+                <h2>Razer</h2>
+                <p>Gaming keyboards, mice, headsets and premium peripherals.</p>
+                <span>45 Products</span>
+            </a>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

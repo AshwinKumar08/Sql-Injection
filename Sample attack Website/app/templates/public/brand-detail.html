@@ -1,0 +1,213 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Brand Detail | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="brand-detail-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="{{ url_for('public.home') }}">Home</a>
+            <span>›</span>
+            <a href="{{ url_for('public.brands') }}">Brands</a>
+            <span>›</span>
+            <p>ASUS</p>
+        </div>
+
+        <!-- Brand Hero -->
+        <section class="brand-detail-hero">
+
+            <div class="brand-detail-logo">
+                ASUS
+            </div>
+
+            <div class="brand-detail-content">
+                <span>BRAND STORE</span>
+                <h1>ASUS Products</h1>
+                <p>
+                    Explore ASUS gaming laptops, motherboards, monitors and premium computer hardware.
+                </p>
+
+                <div class="brand-detail-stats">
+                    <div>
+                        <strong>128</strong>
+                        <small>Products</small>
+                    </div>
+
+                    <div>
+                        <strong>4.9★</strong>
+                        <small>Average Rating</small>
+                    </div>
+
+                    <div>
+                        <strong>24</strong>
+                        <small>New Arrivals</small>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Toolbar -->
+        <section class="brand-toolbar">
+
+            <div class="brand-search">
+                <input type="text" placeholder="Search ASUS products...">
+                <button>Search</button>
+            </div>
+
+            <select>
+                <option>Latest Products</option>
+                <option>Price Low to High</option>
+                <option>Price High to Low</option>
+                <option>Best Rated</option>
+            </select>
+
+        </section>
+
+        <!-- Layout -->
+        <section class="brand-layout">
+
+            <aside class="brand-sidebar">
+
+                <div class="brand-filter-box">
+                    <h3>Categories</h3>
+
+                    <label><input type="checkbox"> Gaming Laptops</label>
+                    <label><input type="checkbox"> Motherboards</label>
+                    <label><input type="checkbox"> Monitors</label>
+                    <label><input type="checkbox"> Graphics Cards</label>
+                    <label><input type="checkbox"> Accessories</label>
+                </div>
+
+                <div class="brand-filter-box">
+                    <h3>Price Range</h3>
+
+                    <label><input type="radio" name="price"> Under $500</label>
+                    <label><input type="radio" name="price"> $500 - $1000</label>
+                    <label><input type="radio" name="price"> $1000 - $2000</label>
+                    <label><input type="radio" name="price"> Above $2000</label>
+                </div>
+
+            </aside>
+
+            <div class="brand-products-area">
+
+                <div class="brand-results-top">
+                    <p>Showing <strong>8 ASUS products</strong></p>
+                </div>
+
+                <div class="brand-products-grid">
+
+                    <div class="brand-product-card">
+                        <div class="brand-product-badge">New</div>
+
+                        <div class="brand-product-image">
+                            <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80" alt="">
+                        </div>
+
+                        <div class="brand-product-content">
+                            <small>Gaming Laptop</small>
+                            <h3>ASUS ROG Strix G16</h3>
+
+                            <div class="brand-rating">
+                                ★★★★★ <span>(128)</span>
+                            </div>
+
+                            <p>High-performance gaming laptop with RTX graphics and fast display.</p>
+
+                            <div class="brand-product-bottom">
+                                <strong>$1,299.99</strong>
+                                <button>Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-product-card">
+                        <div class="brand-product-image">
+                            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80" alt="">
+                        </div>
+
+                        <div class="brand-product-content">
+                            <small>Motherboard</small>
+                            <h3>ASUS ROG Maximus Z790</h3>
+
+                            <div class="brand-rating">
+                                ★★★★★ <span>(72)</span>
+                            </div>
+
+                            <p>Premium motherboard for high-end gaming and workstation builds.</p>
+
+                            <div class="brand-product-bottom">
+                                <strong>$549.99</strong>
+                                <button>Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-product-card">
+                        <div class="brand-product-image">
+                            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80" alt="">
+                        </div>
+
+                        <div class="brand-product-content">
+                            <small>Monitor</small>
+                            <h3>ASUS TUF Gaming 27"</h3>
+
+                            <div class="brand-rating">
+                                ★★★★★ <span>(96)</span>
+                            </div>
+
+                            <p>Fast refresh gaming monitor with smooth and sharp visuals.</p>
+
+                            <div class="brand-product-bottom">
+                                <strong>$329.99</strong>
+                                <button>Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="brand-product-card">
+                        <div class="brand-product-badge sale">Sale</div>
+
+                        <div class="brand-product-image">
+                            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80" alt="">
+                        </div>
+
+                        <div class="brand-product-content">
+                            <small>Keyboard</small>
+                            <h3>ASUS ROG Mechanical Keyboard</h3>
+
+                            <div class="brand-rating">
+                                ★★★★★ <span>(54)</span>
+                            </div>
+
+                            <p>Mechanical RGB keyboard designed for gamers and creators.</p>
+
+                            <div class="brand-product-bottom">
+                                <strong>$139.99</strong>
+                                <button>Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="brand-pagination">
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>›</button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

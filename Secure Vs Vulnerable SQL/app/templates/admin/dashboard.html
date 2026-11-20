@@ -1,0 +1,353 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+        <div class="admin-container">
+
+            <section class="admin-header">
+                <div>
+                    <span>Admin Panel</span>
+                    <h1>Dashboard</h1>
+                    <p>Manage your store, products, orders, users and reports from one clean dashboard.</p>
+                </div>
+
+                <div class="admin-header-actions">
+                    <a href="{{ url_for('public.home') }}" target="_blank" class="btn btn-light">View Store</a>
+                    <a href="{{ url_for('admin.create_product') }}" class="btn btn-primary">Add Product</a>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <span class="users-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1"></path>
+                                <circle cx="10" cy="8" r="3"></circle>
+                                <path d="M20 19v-1a3 3 0 0 0-2-2.82"></path>
+                                <path d="M16 5.13a3 3 0 0 1 0 5.74"></path>
+                            </svg>
+
+                        </span>
+                    </div>
+                    <div>
+                        <p>Total Users</p>
+                        <h3>{{ stats.total_users }}</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <span class="folder-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+                            </svg>
+
+                        </span>
+                    </div>
+                    <div>
+                        <p>Total Orders</p>
+                        <h3>{{ stats.total_orders }}</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+
+                        <span class="card-icon">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                            <path d="M3 10h18"></path>
+                            <path d="M7 15h3"></path>
+                        </svg>
+                    </span>
+                    </div>
+                    <div>
+                        <p>Total Revenue</p>
+                        <h3>€{{ "%.2f"|format(stats.total_revenue / 100) }}</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <span class="cart-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="9" cy="20" r="1.5"></circle>
+                                <circle cx="18" cy="20" r="1.5"></circle>
+                                <path d="M3 4h2l2.2 10.5a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.6L21 8H7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                    <div>
+                        <p>Products</p>
+                        <h3>{{ stats.total_products }}</h3>
+                        <small>{{ stats.low_stock_products }} low stock</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="dashboard-grid">
+
+                <div class="admin-card large-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Recent Orders</h2>
+                            <p>Latest customer purchases</p>
+                        </div>
+
+                        <a href="{{ url_for('admin.orders') }}">View All</a>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Customer</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for order in recent_orders %}
+                                    <tr>
+                                        <td>#ORD-{{ order.id }}</td>
+                                        <td>{{ order.customer_name or "Guest User" }}</td>
+                                        <td>
+                                            <span class="badge {{ order.status }}">
+                                                {{ order.status|capitalize }}
+                                            </span>
+                                        </td>
+                                        <td>€{{ "%.2f"|format(order.total_amount / 100) }}</td>
+                                        <td>{{ order.created_at }}</td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="5">No orders found.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div class="admin-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Quick Actions</h2>
+                            <p>Common admin tasks</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <a href="{{ url_for('admin.create_product') }}">
+                            <span class="plus-icon">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 5v14"></path>
+                                    <path d="M5 12h14"></path>
+                                </svg>
+
+                            </span>
+                            <div>
+                                <strong>Add Product</strong>
+                                <small>Create a new product</small>
+                            </div>
+                        </a>
+
+                        <a href="{{ url_for('admin.categories') }}">
+                            <span class="folder-icon">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+                                </svg>
+
+                            </span>
+                            <div>
+                                <strong>Categories</strong>
+                                <small>Manage categories</small>
+                            </div>
+                        </a>
+
+                        <a href="{{ url_for('admin.users') }}">
+                            <span class="users-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1"></path>
+                                <circle cx="10" cy="8" r="3"></circle>
+                                <path d="M20 19v-1a3 3 0 0 0-2-2.82"></path>
+                                <path d="M16 5.13a3 3 0 0 1 0 5.74"></path>
+                            </svg>
+
+                        </span>
+                            <div>
+                                <strong>Users</strong>
+                                <small>Manage customers</small>
+                            </div>
+                        </a>
+
+                        <a href="{{ url_for('admin.tickets') }}">
+                            <span class="ticket-icon">
+
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V8z"></path>
+                                    <path d="M12 7v10"></path>
+                                </svg>
+
+                            </span>
+                            <div>
+                                <strong>Tickets</strong>
+                                <small>Support requests</small>
+                            </div>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="bottom-grid">
+
+                <div class="admin-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Top Products</h2>
+                            <p>Best selling products</p>
+                        </div>
+                    </div>
+
+                    <div class="product-list">
+
+                        {% for product in top_products %}
+                            <div class="product-item">
+                                <div class="product-left">
+                                    <div class="product-icon">
+                                        <span class="laptop-icon">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <rect x="4" y="5" width="16" height="10" rx="2"></rect>
+                                                <path d="M2 19h20"></path>
+                                            </svg>
+                                        </span>
+                                    </div>
+
+                                    <div>
+                                        <strong>{{ product.name }}</strong>
+                                        <small>{{ product.sales_count }} sales</small>
+                                    </div>
+                                </div>
+
+                                <b>€{{ "%.2f"|format(product.price / 100) }}</b>
+                            </div>
+                        {% else %}
+                            <p>No products found.</p>
+                        {% endfor %}
+
+                        <div class="product-item">
+                            <div class="product-left">
+                                <div class="product-icon">
+                                    <span class="monitor-icon">
+
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                                                <path d="M12 16v4"></path>
+                                                <path d="M8 20h8"></path>
+                                            </svg>
+
+                                        </span>
+                                </div>
+                                <div>
+                                    <strong>Samsung Odyssey Monitor</strong>
+                                    <small>94 sales</small>
+                                </div>
+                            </div>
+                            <b>$599.99</b>
+                        </div>
+
+                        <div class="product-item">
+                            <div class="product-left">
+                                <div class="product-icon">
+                                    <span class="keyboard-icon">
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+
+                                            <path d="M6 10h.01"></path>
+                                            <path d="M9 10h.01"></path>
+                                            <path d="M12 10h.01"></path>
+                                            <path d="M15 10h.01"></path>
+                                            <path d="M18 10h.01"></path>
+
+                                            <path d="M6 14h8"></path>
+                                            <path d="M16 14h2"></path>
+                                        </svg>
+
+                                    </span>
+                                </div>
+                                <div>
+                                    <strong>Logitech MX Keyboard</strong>
+                                    <small>76 sales</small>
+                                </div>
+                            </div>
+                            <b>$129.99</b>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Store Overview</h2>
+                            <p>Current store status</p>
+                        </div>
+                    </div>
+
+                    <div class="overview-list">
+
+                        <div>
+                            <span>Pending Orders</span>
+                            <strong>{{ stats.pending_orders }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Low Stock Products</span>
+                            <strong>{{ stats.low_stock_products }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Open Tickets</span>
+                            <strong>{{ stats.open_tickets }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Refund Requests</span>
+                            <strong>{{ stats.refund_requests }}</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    {% endblock %}

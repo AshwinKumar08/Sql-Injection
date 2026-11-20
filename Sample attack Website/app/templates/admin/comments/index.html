@@ -1,0 +1,217 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Comments{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <section class="admin-header">
+
+        <div>
+            <span>Admin Panel</span>
+
+            <h1>Comments</h1>
+
+            <p>
+                Moderate customer comments, reviews and product feedback.
+            </p>
+        </div>
+
+    </section>
+
+    {% include "partials/admin/alerts.html" %}
+
+    <form method="GET" action="{{ url_for('admin.comments') }}" class="comments-toolbar">
+
+        <div class="users-search">
+
+            <div class="search-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20L17 17"></path>
+                </svg>
+            </div>
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search by user, product or comment..."
+            >
+
+        </div>
+
+        <div class="comments-filters">
+
+            <select name="status" onchange="this.form.submit()">
+                <option value="all" {% if status == 'all' %}selected{% endif %}>All Status</option>
+                <option value="approved" {% if status == 'approved' %}selected{% endif %}>Approved</option>
+                <option value="pending" {% if status == 'pending' %}selected{% endif %}>Pending</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+    <section class="comments-stats-grid">
+
+        <div class="comments-mini-card">
+            <span class="comment-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"></path>
+                </svg>
+            </span>
+
+            <div>
+                <p>Total Comments</p>
+                <strong>{{ stats.total_comments or 0 }}</strong>
+            </div>
+        </div>
+
+        <div class="comments-mini-card">
+            <span class="status-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5"></path>
+                </svg>
+            </span>
+
+            <div>
+                <p>Approved</p>
+                <strong>{{ stats.approved_comments or 0 }}</strong>
+            </div>
+        </div>
+
+        <div class="comments-mini-card">
+            <span class="pending-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 2h12"></path>
+                    <path d="M6 22h12"></path>
+                    <path d="M8 2v6l4 4 4-4V2"></path>
+                    <path d="M8 22v-6l4-4 4 4v6"></path>
+                </svg>
+            </span>
+
+            <div>
+                <p>Pending</p>
+                <strong>{{ stats.pending_comments or 0 }}</strong>
+            </div>
+        </div>
+
+        <div class="comments-mini-card">
+
+            <span class="close-icon">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 6L6 18"></path>
+                    <path d="M6 6l12 12"></path>
+                </svg>
+
+            </span>
+
+            <div>
+                <p>Spam</p>
+                <strong>0</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="comments-list">
+
+        {% if comments %}
+
+            {% for comment in comments %}
+
+                <article class="admin-card comment-card">
+
+                    <div class="comment-top">
+
+                        <div class="comment-user">
+
+                            <div class="comment-avatar">
+                                {{ comment.user_name[0]|upper if comment.user_name else "U" }}
+                            </div>
+
+                            <div>
+                                <strong>{{ comment.user_name or "Unknown User" }}</strong>
+                                <small>
+                                    {{ comment.created_at }} · {{ comment.product_name or "Unknown Product" }}
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <div class="comment-right">
+
+                            {% if comment.is_approved %}
+                                <span class="badge paid">Approved</span>
+                            {% else %}
+                                <span class="badge pending">Pending</span>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <div class="comment-body">
+
+                        <p>
+                            {{ comment.content }}
+                        </p>
+
+                    </div>
+
+                    <div class="comment-actions">
+
+                        {% if not comment.is_approved %}
+                            <form method="POST" action="{{ url_for('admin.approve_comment', comment_id=comment.id) }}">
+                                <button type="submit" class="comment-action-btn">
+                                    Approve
+                                </button>
+                            </form>
+                        {% endif %}
+
+                        <a href="{{ url_for('admin.edit_comment', comment_id=comment.id) }}">
+                            Reply
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('admin.delete_comment', comment_id=comment.id) }}"
+                            class="delete-form"
+                            data-delete-title="Delete Comment"
+                            data-delete-text="Are you sure you want to delete this comment?"
+                        >
+                            <button type="submit" class="comment-action-btn danger">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="admin-card empty-state">
+                <h3>No comments found</h3>
+                <p>There are no comments matching your current filters.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% include "partials/admin/delete-modal.html" %}
+
+{% endblock %}

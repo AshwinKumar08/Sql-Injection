@@ -1,0 +1,23 @@
+# Dev folders
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# Git & IDE
+.git/
+.gitignore
+.idea/
+*.stackdump
+
+# Secrets
+.env
+
+# Old DB
+database/sqli_demo.db
+
+# Scratch / tests
+scratch/
+tests/

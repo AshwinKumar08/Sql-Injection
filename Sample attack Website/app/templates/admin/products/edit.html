@@ -1,0 +1,202 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Edit Product{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <section class="admin-header">
+
+        <div>
+            <span>Admin Panel</span>
+            <h1>Edit Product</h1>
+            <p>Update product information, price, stock, category and publishing status.</p>
+        </div>
+
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin.products') }}" class="btn btn-light">
+                Back to Products
+            </a>
+        </div>
+
+    </section>
+
+
+    <section class="add-product-wrapper">
+
+        <form
+            action="{{ url_for('admin.edit_product', product_id=product.id) }}"
+            method="POST"
+            enctype="multipart/form-data"
+            class="admin-card add-product-form"
+        >
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Product Information</h2>
+                    <p>Edit the product details below</p>
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Product Name</label>
+                    <input
+                        type="text"
+                        name="name"
+                        value="{{ product.name }}"
+                        placeholder="Example: ASUS ROG Strix G16"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Slug</label>
+                    <input
+                        type="text"
+                        name="slug"
+                        value="{{ product.slug }}"
+                        placeholder="asus-rog-strix-g16"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+
+                    <select name="category_id" required>
+
+                        <option value="">Select category</option>
+
+                        {% for category in categories %}
+
+                            <option
+                                value="{{ category.id }}"
+                                {% if category.id == product.category_id %}selected{% endif %}
+                            >
+                                {{ category.name }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Price</label>
+                    <input
+                        type="number"
+                        name="price"
+                        step="0.01"
+                        min="0"
+                        value="{{ product.price }}"
+                        placeholder="1299.99"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input
+                        type="number"
+                        name="stock"
+                        min="0"
+                        value="{{ product.stock }}"
+                        placeholder="34"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+
+                    <select name="is_active" required>
+                        <option value="1" {% if product.is_active == 1 %}selected{% endif %}>
+                            Published
+                        </option>
+
+                        <option value="0" {% if product.is_active == 0 %}selected{% endif %}>
+                            Draft
+                        </option>
+                    </select>
+
+                </div>
+
+                <div class="form-group full">
+
+                    <label>Product Image</label>
+
+                    {% if product.image %}
+
+                        <div class="current-product-image">
+                            <img
+                                src="{{ url_for('static', filename=product.image) }}"
+                                alt="{{ product.name }}"
+                            >
+
+                            <div>
+                                <strong>Current Image</strong>
+                                <p>You can upload a new image to replace it.</p>
+                            </div>
+                        </div>
+
+                    {% endif %}
+
+                    <div class="product-upload-box">
+
+                        <div class="upload-icon">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 16V4"></path>
+                                <path d="M7 9l5-5 5 5"></path>
+                                <path d="M5 20h14"></path>
+                            </svg>
+
+                        </div>
+
+                        <h3>Upload new product image</h3>
+
+                        <p>
+                            PNG, JPG or WEBP up to 5MB
+                        </p>
+
+                        <input
+                            type="file"
+                            name="image"
+                            accept=".png,.jpg,.jpeg,.webp"
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="form-group full">
+                    <label>Description</label>
+                    <textarea name="description" placeholder="Write product description...">{{ product.description }}</textarea>
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+                <a href="{{ url_for('admin.products') }}" class="btn btn-light">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Product
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

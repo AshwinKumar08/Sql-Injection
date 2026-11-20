@@ -1,0 +1,170 @@
+{% extends "layouts/user.html" %}
+
+{% block title %}
+Orders | GOLIMAR Computer Store
+{% endblock %}
+
+{% block breadcrumb_title %}
+Orders
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-content">
+
+    <div class="orders-header">
+
+        <div>
+            <span>ORDERS</span>
+            <h1>My Orders</h1>
+            <p>
+                Track your recent purchases and view detailed order information.
+            </p>
+        </div>
+
+        <a href="{{ url_for('public.products') }}">
+            Continue Shopping
+        </a>
+
+    </div>
+
+    <form method="GET" class="orders-filters">
+
+        <div class="orders-search">
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search order ID..."
+            >
+        </div>
+
+        <div class="orders-filter-actions">
+
+            <select name="status" onchange="this.form.submit()">
+                <option value="all" {% if status == "all" %}selected{% endif %}>All Status</option>
+                <option value="completed" {% if status == "completed" %}selected{% endif %}>Completed</option>
+                <option value="delivery" {% if status == "delivery" %}selected{% endif %}>In Delivery</option>
+                <option value="pending" {% if status == "pending" %}selected{% endif %}>Pending</option>
+                <option value="cancelled" {% if status == "cancelled" %}selected{% endif %}>Cancelled</option>
+            </select>
+
+            <select name="sort" onchange="this.form.submit()">
+                <option value="latest" {% if sort == "latest" %}selected{% endif %}>Latest Orders</option>
+                <option value="oldest" {% if sort == "oldest" %}selected{% endif %}>Oldest Orders</option>
+                <option value="highest" {% if sort == "highest" %}selected{% endif %}>Highest Price</option>
+                <option value="lowest" {% if sort == "lowest" %}selected{% endif %}>Lowest Price</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">
+                Filter
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="orders-list">
+
+        {% if orders %}
+
+            {% for order in orders %}
+
+                <div class="order-card">
+
+                    <div class="order-top">
+
+                        <div>
+                            <small>Order ID</small>
+                            <strong>#ORD-{{ "%04d"|format(order.id) }}</strong>
+                        </div>
+
+                        <div>
+                            <small>Date</small>
+                            <strong>{{ order.created_at }}</strong>
+                        </div>
+
+                        <div>
+                            <small>Status</small>
+
+                            {% if order.status == "completed" %}
+                                <span class="status delivered">Completed</span>
+                            {% elif order.status == "delivery" %}
+                                <span class="status shipping">In Delivery</span>
+                            {% elif order.status == "pending" %}
+                                <span class="status pending">Pending</span>
+                            {% elif order.status == "cancelled" %}
+                                <span class="status cancelled">Cancelled</span>
+                            {% else %}
+                                <span class="status pending">{{ order.status|capitalize }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div>
+                            <small>Total</small>
+                            <strong>€{{ "%.2f"|format(order.total_amount or 0) }}</strong>
+                        </div>
+
+                        <a href="{{ url_for('public.order_details', order_id=order.id) }}">
+                            View Details
+                        </a>
+
+                    </div>
+
+                    <div class="order-products">
+
+                        {% if order.items %}
+
+                            {% for item in order.items %}
+
+                                <div class="order-product">
+
+                                    {% if item.image %}
+                                        <img src="{{ url_for('static', filename='uploads/products/' ~ item.image) }}" alt="{{ item.name }}">
+                                    {% else %}
+                                        <img src="{{ url_for('static', filename='images/no-image.png') }}" alt="No image">
+                                    {% endif %}
+
+                                    <div>
+                                        <h3>{{ item.name or "Deleted Product" }}</h3>
+                                        <p>
+                                            Qty: {{ item.quantity }}
+                                            {% if item.description %}
+                                                / {{ item.description }}
+                                            {% endif %}
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <p class="empty-order-products">
+                                No products found for this order.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                <h3>No orders found</h3>
+                <p>You have not placed any orders yet.</p>
+                <a href="{{ url_for('public.products') }}">Start Shopping</a>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

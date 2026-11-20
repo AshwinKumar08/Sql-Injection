@@ -1,0 +1,30 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            <div class="admin-alert {{ category }}-alert">
+
+                <div class="admin-alert-content">
+
+                    <span class="alert-icon">✓</span>
+
+                    <span>
+                        <strong>Success!</strong>
+                        <small>{{ message }}</small>
+                    </span>
+
+                </div>
+
+                <button type="button" class="close-admin-alert">
+                    ×
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}

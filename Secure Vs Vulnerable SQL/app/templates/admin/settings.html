@@ -1,0 +1,536 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <section class="admin-header">
+
+        <div>
+            <span>Admin Panel</span>
+            <h1>Settings</h1>
+            <p>Manage store configuration, payment gateways, notifications and admin preferences.</p>
+        </div>
+
+        <div class="admin-header-actions">
+            <button type="submit" form="settingsForm" class="btn btn-primary">
+                Save Changes
+            </button>
+        </div>
+
+    </section>
+
+    {% include "partials/admin/alerts.html" %}
+
+    <form id="settingsForm"
+          class="admin-card settings-page-form"
+          method="POST"
+          action="{{ url_for('admin.settings') }}">
+
+        <div class="settings-tabs">
+
+            <input type="radio" name="settings_tab" id="tab-general" checked>
+            <input type="radio" name="settings_tab" id="tab-payments">
+            <input type="radio" name="settings_tab" id="tab-notifications">
+            <input type="radio" name="settings_tab" id="tab-shipping">
+            <input type="radio" name="settings_tab" id="tab-security">
+            <input type="radio" name="settings_tab" id="tab-advanced">
+
+            <div class="settings-tab-nav">
+
+                <label for="tab-general">
+                    <span>⚙️</span>
+                    General
+                </label>
+
+                <label for="tab-payments">
+                    <span>💳</span>
+                    Payment Gateways
+                </label>
+
+                <label for="tab-notifications">
+                    <span>🔔</span>
+                    Notifications
+                </label>
+
+                <label for="tab-shipping">
+                    <span>🚚</span>
+                    Shipping
+                </label>
+
+                <label for="tab-security">
+                    <span>🛡️</span>
+                    Security
+                </label>
+
+                <label for="tab-advanced">
+                    <span>🧩</span>
+                    Advanced
+                </label>
+
+            </div>
+
+            <div class="settings-tab-content">
+
+                <!-- General -->
+                <section class="settings-panel panel-general">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>General Settings</h2>
+                            <p>Basic public information about your store.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Store Name</label>
+                            <input type="text"
+                                name="store_name"
+                                value="{{ settings.get('store_name', '') }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Support Email</label>
+                            <input type="email"
+                                name="support_email"
+                                value="{{ settings.get('support_email', '') }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text"
+                                name="phone_number"
+                                value="{{ settings.get('phone_number', '') }}">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Currency</label>
+                            <select name="currency">
+                                <option value="EUR" {% if settings.get('currency') == 'EUR' %}selected{% endif %}>EUR</option>
+                                <option value="USD" {% if settings.get('currency') == 'USD' %}selected{% endif %}>USD</option>
+                                <option value="GBP" {% if settings.get('currency') == 'GBP' %}selected{% endif %}>GBP</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Store Status</label>
+                            <select name="store_status">
+                                <option value="Live" {% if settings.get('store_status') == 'Live' %}selected{% endif %}>Live</option>
+                                <option value="Maintenance" {% if settings.get('store_status') == 'Maintenance' %}selected{% endif %}>Maintenance</option>
+                                <option value="Disabled" {% if settings.get('store_status') == 'Disabled' %}selected{% endif %}>Disabled</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Timezone</label>
+                            <select name="timezone">
+                                <option value="Europe/Berlin" {% if settings.get('timezone') == 'Europe/Berlin' %}selected{% endif %}>Europe/Berlin</option>
+                                <option value="UTC" {% if settings.get('timezone') == 'UTC' %}selected{% endif %}>UTC</option>
+                                <option value="Europe/London" {% if settings.get('timezone') == 'Europe/London' %}selected{% endif %}>Europe/London</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Store Address</label>
+                            <textarea name="store_address">{{ settings.get('store_address', '') }}</textarea>
+                        </div>
+
+                        <div class="form-group full">
+
+                            <div class="settings-toggle-list">
+
+                                <label class="settings-toggle-item">
+
+                                    <div>
+                                        <strong>Coming Soon Mode</strong>
+
+                                        <small>
+                                            Show coming soon page for visitors.
+                                        </small>
+
+                                    </div>
+
+                                    <input type="checkbox"
+                                        name="coming_soon_mode"
+                                        {% if settings.get('coming_soon_mode') == '1' %}checked{% endif %}>
+
+                                </label>
+
+                                <label class="settings-toggle-item">
+
+                                    <div>
+                                        <strong>Maintenance Mode</strong>
+
+                                        <small>
+                                            Show maintenance page while store is under maintenance.
+                                        </small>
+
+                                    </div>
+
+                                    <input type="checkbox"
+                                        name="maintenance_mode"
+                                        {% if settings.get('maintenance_mode') == '1' %}checked{% endif %}>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                </section>
+
+                <!-- Payment Gateways -->
+
+                <section class="settings-panel panel-payments">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Payment Gateways</h2>
+                            <p>Enable, disable and configure payment providers.</p>
+                        </div>
+                    </div>
+
+                    <div class="gateway-list">
+
+                        <!-- Stripe -->
+                        <div class="gateway-card">
+
+                            <label class="gateway-top">
+
+                                <div class="gateway-info">
+
+                                    <div class="gateway-logo stripe-logo">
+                                        💳
+                                    </div>
+
+                                    <div>
+                                        <strong>Stripe</strong>
+                                        <small>Credit & debit card payments</small>
+                                    </div>
+
+                                </div>
+
+                                <input type="checkbox"
+                                    class="gateway-toggle"
+                                    data-target="stripeSettings"
+                                    checked>
+
+                            </label>
+
+                            <div id="stripeSettings" class="gateway-settings active">
+
+                                <div class="form-grid">
+
+                                    <div class="form-group">
+                                        <label>Public Key</label>
+                                        <input type="text" placeholder="pk_test_...">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Secret Key</label>
+                                        <input type="password" placeholder="sk_test_...">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Webhook Secret</label>
+                                        <input type="password" placeholder="whsec_...">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Environment</label>
+
+                                        <select>
+                                            <option selected>Sandbox</option>
+                                            <option>Production</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PayPal -->
+                        <div class="gateway-card">
+
+                            <label class="gateway-top">
+
+                                <div class="gateway-info">
+
+                                    <div class="gateway-logo paypal-logo">
+                                        🅿️
+                                    </div>
+
+                                    <div>
+                                        <strong>PayPal</strong>
+                                        <small>PayPal checkout integration</small>
+                                    </div>
+
+                                </div>
+
+                                <input type="checkbox"
+                                    class="gateway-toggle"
+                                    data-target="paypalSettings">
+
+                            </label>
+
+                            <div id="paypalSettings" class="gateway-settings">
+
+                                <div class="form-grid">
+
+                                    <div class="form-group">
+                                        <label>Client ID</label>
+                                        <input type="text">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Secret Key</label>
+                                        <input type="password">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Environment</label>
+
+                                        <select>
+                                            <option selected>Sandbox</option>
+                                            <option>Production</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Bank Transfer -->
+                        <div class="gateway-card">
+
+                            <label class="gateway-top">
+
+                                <div class="gateway-info">
+
+                                    <div class="gateway-logo bank-logo">
+                                        🏦
+                                    </div>
+
+                                    <div>
+                                        <strong>Bank Transfer</strong>
+                                        <small>Manual bank transfer payments</small>
+                                    </div>
+
+                                </div>
+
+                                <input type="checkbox"
+                                    class="gateway-toggle"
+                                    data-target="bankSettings">
+
+                            </label>
+
+                            <div id="bankSettings" class="gateway-settings">
+
+                                <div class="form-grid">
+
+                                    <div class="form-group">
+                                        <label>Bank Name</label>
+                                        <input type="text">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>IBAN</label>
+                                        <input type="text">
+                                    </div>
+
+                                    <div class="form-group full">
+                                        <label>Payment Instructions</label>
+                                        <textarea></textarea>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Notifications -->
+                <section class="settings-panel panel-notifications">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Notifications</h2>
+                            <p>Control admin and customer notifications.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-toggle-list">
+
+                        <label class="settings-toggle-item">
+                            <div>
+                                <strong>New Order Email</strong>
+                                <small>Send email when a new order is placed.</small>
+                            </div>
+                            <input type="checkbox" checked>
+                        </label>
+
+                        <label class="settings-toggle-item">
+                            <div>
+                                <strong>Ticket Reply Notification</strong>
+                                <small>Notify customers when a ticket is answered.</small>
+                            </div>
+                            <input type="checkbox" checked>
+                        </label>
+
+                        <label class="settings-toggle-item">
+                            <div>
+                                <strong>Low Stock Alert</strong>
+                                <small>Send alert when product stock is low.</small>
+                            </div>
+                            <input type="checkbox" checked>
+                        </label>
+
+                        <label class="settings-toggle-item">
+                            <div>
+                                <strong>Refund Status Email</strong>
+                                <small>Notify customers when a refund status changes.</small>
+                            </div>
+                            <input type="checkbox">
+                        </label>
+
+                    </div>
+
+                </section>
+
+                <!-- Shipping -->
+                <section class="settings-panel panel-shipping">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Shipping Settings</h2>
+                            <p>Manage delivery methods and shipping fees.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Default Shipping Fee</label>
+                            <input type="number" value="4.99">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Free Shipping From</label>
+                            <input type="number" value="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Delivery Time</label>
+                            <input type="text" value="3-5 business days">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Shipping Provider</label>
+                            <select>
+                                <option selected>DHL</option>
+                                <option>Hermes</option>
+                                <option>UPS</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Security -->
+                <section class="settings-panel panel-security">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Security Settings</h2>
+                            <p>Manage admin security and protection options.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-toggle-list">
+
+                        <label class="settings-toggle-item">
+                            <div>
+                                <strong>Admin Login Protection</strong>
+                                <small>Block login after multiple failed attempts.</small>
+                            </div>
+                            <input type="checkbox" checked>
+                        </label>
+
+                        <label class="settings-toggle-item">
+                            <div>
+                                <strong>SQL Injection Demo Protection</strong>
+                                <small>Enable safe mode for demo pages.</small>
+                            </div>
+                            <input type="checkbox" checked>
+                        </label>
+
+                        <label class="settings-toggle-item">
+                            <div>
+                                <strong>Session Timeout</strong>
+                                <small>Automatically logout inactive admins.</small>
+                            </div>
+                            <input type="checkbox">
+                        </label>
+
+                    </div>
+
+                </section>
+
+                <!-- Advanced -->
+                <section class="settings-panel panel-advanced">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Advanced Settings</h2>
+                            <p>Cache, maintenance and dangerous actions.</p>
+                        </div>
+                    </div>
+
+                    <div class="danger-zone">
+
+                        <p>
+                            These actions may affect the whole store. Use them carefully.
+                        </p>
+
+                        <div class="danger-actions">
+                            <a href="#" class="danger-btn">Clear Cache</a>
+                            <a href="#" class="danger-btn">Reset Demo Data</a>
+                            <a href="#" class="danger-btn">Disable Store</a>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('admin.admin_home') }}" class="btn btn-light">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                Save Settings
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

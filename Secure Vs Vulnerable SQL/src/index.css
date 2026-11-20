@@ -1,0 +1,332 @@
+@import "../app/static/css/style.css";
+@import "../app/static/css/admin.css";
+@import "../app/static/css/auth.css";
+@import "../app/static/css/dashboard.css";
+@import "../app/static/css/product.css";
+@import "../app/static/css/search.css";
+
+/* Modern Sans-Serif Font Stack Override for premium look */
+body, button, input, select, textarea {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* Premium Page Transitions */
+.page-transition {
+  animation: slideUpFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Skeleton loading style matching Golimar design */
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 6px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Premium Category Dropdown Animation */
+.category-dropdown-container {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+}
+
+.category-dropdown-container.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Chevron Rotation styling */
+.chevron-icon.open {
+  transform: rotate(180deg);
+}
+
+/* Full Width Hero Slider overrides */
+.hero-layout {
+  grid-template-columns: 1fr !important;
+}
+
+.hero {
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.3s ease;
+}
+
+.hero:hover {
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+/* Custom Redesigned SVG Icon Styling */
+.header-svg-icon {
+  width: 24px;
+  height: 24px;
+  stroke: #1f2937; /* Charcoal stroke color */
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: inline-block;
+  vertical-align: middle;
+  transition: stroke 0.2s ease, transform 0.2s ease;
+}
+
+.account:hover .header-svg-icon,
+.action-icon:hover .header-svg-icon {
+  stroke: #0877f2; /* Hover color matches brand blue */
+  transform: translateY(-1px);
+}
+
+.account .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.action-icon span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 2px;
+}
+
+.action-icon b {
+  top: -6px !important;
+  right: -2px !important;
+  box-shadow: 0 0 0 2px white; /* Add subtle ring around badge */
+}
+
+/* Custom Redesigned SVG Icon Styling for Feature Bar */
+.feature-svg-icon {
+  width: 28px;
+  height: 28px;
+  stroke: #0877f2; /* Brand Blue */
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: inline-block;
+  vertical-align: middle;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), stroke 0.2s ease;
+}
+
+.feature-bar div:hover .feature-svg-icon {
+  transform: scale(1.15) rotate(4deg); /* Interactive modern hover effect */
+  stroke: #2563eb;
+}
+
+.feature-bar span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+/* Fix Footer Newsletter Style Collision */
+.footer-newsletter .newsletter-box {
+  display: flex !important;
+  flex-direction: row !important;
+  height: 50px !important;
+  overflow: hidden !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: white !important;
+}
+
+.footer-newsletter .newsletter-box input {
+  flex: 1 !important;
+  width: auto !important;
+  height: 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 16px !important;
+  margin-bottom: 0 !important;
+  outline: none !important;
+  color: #111827 !important;
+  background: transparent !important;
+}
+
+.footer-newsletter .newsletter-box button {
+  width: 130px !important;
+  height: 100% !important;
+  border: none !important;
+  background: #0877f2 !important;
+  color: white !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: background 0.2s ease !important;
+}
+
+.footer-newsletter .newsletter-box button:hover {
+  background: #2563eb !important;
+}
+
+/* Responsive Footer Newsletter styles */
+@media (max-width: 700px) {
+  .footer-newsletter .newsletter-box {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    gap: 12px !important;
+    background: transparent !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  .footer-newsletter .newsletter-box input {
+    width: 100% !important;
+    height: 48px !important;
+    background: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 8px !important;
+    padding: 0 16px !important;
+  }
+
+  .footer-newsletter .newsletter-box button {
+    width: 100% !important;
+    height: 48px !important;
+    border-radius: 8px !important;
+  }
+}
+
+/* Custom Redesigned SVG Icon Styling for Footer Payments */
+.payment-svg-icon {
+  width: 22px;
+  height: 22px;
+  stroke: rgba(255, 255, 255, 0.85); /* Premium off-white outline */
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s ease, transform 0.2s ease;
+}
+
+.footer-payments span:hover .payment-svg-icon {
+  stroke: #0877f2; /* Hover color matches brand blue */
+  transform: scale(1.15);
+}
+
+/* Fix Product Card Cart Button Styling */
+.product-card .cart-btn {
+  width: 38px !important;
+  height: 38px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #0877f2 !important;
+  color: white !important;
+  cursor: pointer !important;
+  margin-left: auto !important;
+  padding: 0 !important;
+  transition: transform 0.2s ease, background-color 0.2s ease !important;
+}
+
+.product-card .cart-btn:hover {
+  transform: translateY(-2px) !important;
+  background: #0666d6 !important;
+}
+
+.product-card .cart-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+  fill: none !important;
+}
+
+/* Redesigned Product Detail Page Icons */
+.wishlist-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+.wishlist-btn .product-svg-icon {
+  width: 22px;
+  height: 22px;
+  stroke: #4b5563; /* Default dark grey outline */
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s ease, transform 0.2s ease;
+}
+
+.wishlist-btn:hover .product-svg-icon {
+  stroke: #0877f2 !important; /* Turns brand blue on hover */
+  transform: scale(1.12);
+}
+
+.product-services span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.detail-service-icon {
+  width: 28px;
+  height: 28px;
+  stroke: #4b5563; /* Solid charcoal stroke matching theme */
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s ease, transform 0.2s ease;
+}
+
+.product-services div:hover .detail-service-icon {
+  stroke: #0877f2 !important; /* Brand blue hover state */
+  transform: scale(1.15);
+}
+
+/* About Page Feature Card SVG Animations */
+.about-feature-svg {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), stroke 0.2s ease;
+}
+
+.feature-card:hover .about-feature-svg {
+  transform: scale(1.15) rotate(4deg);
+  stroke: #2563eb !important;
+}
+
+
+
+
+
+
+
+

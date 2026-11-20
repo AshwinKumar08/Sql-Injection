@@ -1,0 +1,467 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Blog | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="blog-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="/">Home</a>
+            <span>›</span>
+            <p>Blog</p>
+        </div>
+
+        <!-- Hero -->
+        <section class="blog-hero">
+
+            <div class="blog-hero-content">
+                <span>TECH INSIGHTS</span>
+
+                <h1>Latest Technology & Hardware News</h1>
+
+                <p>
+                    Discover computer hardware reviews, gaming setups,
+                    networking guides, productivity tips and the latest
+                    innovations in modern technology.
+                </p>
+
+                <div class="blog-hero-actions">
+                    <a href="/blog-post" class="explore-btn">Featured Article</a>
+                    <a href="/products" class="topics-btn">Browse Shop</a>
+                </div>
+            </div>
+
+            <div class="blog-hero-card">
+
+                <small>Featured Article</small>
+
+                <h3>
+                    Building The Ultimate Gaming Setup in 2026
+                </h3>
+
+                <p>
+                    Learn how to choose the best monitor, GPU,
+                    peripherals and desk setup for a premium gaming experience.
+                </p>
+
+                <div class="blog-hero-meta">
+                    <span>12 Min Read</span>
+                    <span>May 2026</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Categories -->
+        <section class="blog-categories">
+
+            <button class="active">All</button>
+            <button>Gaming</button>
+            <button>Hardware</button>
+            <button>Networking</button>
+            <button>Productivity</button>
+            <button>AI</button>
+            <button>Reviews</button>
+
+        </section>
+
+        <!-- Layout -->
+        <section class="blog-layout">
+
+            <!-- Sidebar -->
+            <aside class="blog-sidebar">
+
+                <div class="blog-sidebar-box">
+
+                    <h3>Search</h3>
+
+                    <div class="blog-search">
+                        <input type="text" placeholder="Search articles...">
+                        <button aria-label="Search button">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="search-icon-svg" style="width: 18px; height: 18px; display: block; margin: auto;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="blog-sidebar-box">
+
+                    <h3>Popular Topics</h3>
+
+                    <a href="/blog">Gaming PCs</a>
+                    <a href="/blog">RTX Graphics</a>
+                    <a href="/blog">Wi-Fi 7</a>
+                    <a href="/blog">Mechanical Keyboards</a>
+                    <a href="/blog">Cloud Computing</a>
+
+                </div>
+
+                <div class="blog-sidebar-box">
+
+                    <h3>Newsletter</h3>
+
+                    <p>
+                        Subscribe for weekly technology news and product updates.
+                    </p>
+
+                    <input type="email" placeholder="Your email">
+
+                    <button class="subscribe-btn">
+                        Subscribe
+                    </button>
+
+                </div>
+
+            </aside>
+
+            <!-- Content -->
+            <div class="blog-content">
+
+                <div class="blog-topbar">
+
+                    <p>
+                        Showing <strong>12 Articles</strong>
+                    </p>
+
+                    <select aria-label="Sort articles">
+                        <option>Latest Articles</option>
+                        <option>Most Popular</option>
+                        <option>Trending</option>
+                    </select>
+
+                </div>
+
+                <div class="blog-grid">
+
+                    <!-- Card -->
+                    <article class="blog-card" data-id="1" data-category="Gaming" data-date="2026-05-15" data-views="2340">
+
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=1200&q=80" alt="Gaming Monitor">
+                        </div>
+
+                        <div class="blog-card-content">
+
+                            <span>Gaming</span>
+
+                            <h3>
+                                <a href="/blog-post" class="blog-title-link">Best Gaming Monitors for Competitive Players</a>
+                            </h3>
+
+                            <p>
+                                Explore high refresh rate displays designed
+                                for smooth gameplay and ultra-fast response times.
+                            </p>
+
+                            <div class="blog-card-bottom">
+
+                                <div class="blog-author">
+                                    <strong>Admin</strong>
+                                    <small>May 2026</small>
+                                </div>
+
+                                <a href="/blog-post" class="read-more-btn">Read More →</a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Card -->
+                    <article class="blog-card" data-id="2" data-category="Hardware" data-date="2026-05-12" data-views="1850">
+
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="GPU Chip">
+                        </div>
+
+                        <div class="blog-card-content">
+
+                            <span>Hardware</span>
+
+                            <h3>
+                                <a href="/blog-post" class="blog-title-link">Choosing The Right Graphics Card in 2026</a>
+                            </h3>
+
+                            <p>
+                                A modern guide to selecting GPUs for gaming,
+                                streaming and professional workloads.
+                            </p>
+
+                            <div class="blog-card-bottom">
+
+                                <div class="blog-author">
+                                    <strong>David Smith</strong>
+                                    <small>May 2026</small>
+                                </div>
+
+                                <a href="/blog-post" class="read-more-btn">Read More →</a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Card -->
+                    <article class="blog-card" data-id="3" data-category="Networking" data-date="2026-05-10" data-views="920">
+
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1520869562399-e772f042f422?auto=format&fit=crop&w=1200&q=80" alt="Networking Router">
+                        </div>
+
+                        <div class="blog-card-content">
+
+                            <span>Networking</span>
+
+                            <h3>
+                                <a href="/blog-post" class="blog-title-link">Understanding Wi-Fi 7 Technology</a>
+                            </h3>
+
+                            <p>
+                                Learn how next-generation wireless networking
+                                improves speed, stability and latency.
+                            </p>
+
+                            <div class="blog-card-bottom">
+
+                                <div class="blog-author">
+                                    <strong>Michael Lee</strong>
+                                    <small>May 2026</small>
+                                </div>
+
+                                <a href="/blog-post" class="read-more-btn">Read More →</a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Card -->
+                    <article class="blog-card" data-id="4" data-category="Productivity" data-date="2026-05-08" data-views="1580">
+
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Productive Workstation">
+                        </div>
+
+                        <div class="blog-card-content">
+
+                            <span>Productivity</span>
+
+                            <h3>
+                                <a href="/blog-post" class="blog-title-link">The Perfect Workstation Setup For Developers</a>
+                            </h3>
+
+                            <p>
+                                Build an ergonomic and productive desk setup
+                                for coding, design and remote work.
+                            </p>
+
+                            <div class="blog-card-bottom">
+
+                                <div class="blog-author">
+                                    <strong>Emma Wilson</strong>
+                                    <small>May 2026</small>
+                                </div>
+
+                                <a href="/blog-post" class="read-more-btn">Read More →</a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="blog-pagination">
+
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button aria-label="Next page">›</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+(function() {
+    const categories = document.querySelectorAll('.blog-categories button');
+    const cards = Array.from(document.querySelectorAll('.blog-card'));
+    const searchInput = document.querySelector('.blog-search input');
+    const searchBtn = document.querySelector('.blog-search button');
+    const sortSelect = document.querySelector('.blog-topbar select');
+    const subscribeBtn = document.querySelector('.blog-sidebar-box .subscribe-btn');
+    const emailInput = document.querySelector('.blog-sidebar-box input[type="email"]');
+    const newsletterBox = document.querySelector('.blog-sidebar-box:has(.subscribe-btn)');
+    const paginationContainer = document.querySelector('.blog-pagination');
+    const countText = document.querySelector('.blog-topbar p');
+    const blogGrid = document.querySelector('.blog-grid');
+
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let currentPage = 1;
+    const itemsPerPage = 2;
+
+    // Check URL params for search queries
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('search')) {
+        searchQuery = urlParams.get('search').toLowerCase();
+        if (searchInput) {
+            searchInput.value = urlParams.get('search');
+        }
+    }
+
+    function filterAndRender() {
+        if (!blogGrid) return;
+
+        // 1. Filter cards
+        const filteredCards = cards.filter(card => {
+            const cat = card.getAttribute('data-category').toLowerCase();
+            const title = card.querySelector('h3').innerText.toLowerCase();
+            const desc = card.querySelector('p').innerText.toLowerCase();
+
+            const catMatch = currentCategory === 'all' || cat === currentCategory;
+            const searchMatch = searchQuery === '' || title.includes(searchQuery) || desc.includes(searchQuery);
+
+            return catMatch && searchMatch;
+        });
+
+        // 2. Sort cards
+        const sortVal = sortSelect ? sortSelect.value : 'Latest Articles';
+        filteredCards.sort((a, b) => {
+            if (sortVal === 'Latest Articles') {
+                return new Date(b.getAttribute('data-date')) - new Date(a.getAttribute('data-date'));
+            } else if (sortVal === 'Most Popular') {
+                return parseInt(b.getAttribute('data-views')) - parseInt(a.getAttribute('data-views'));
+            } else { // Trending
+                const rankA = parseInt(a.getAttribute('data-views')) + (parseInt(a.getAttribute('data-id')) * 100);
+                const rankB = parseInt(b.getAttribute('data-views')) + (parseInt(b.getAttribute('data-id')) * 100);
+                return rankB - rankA;
+            }
+        });
+
+        // 3. Paginate
+        const totalItems = filteredCards.length;
+        const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+
+        // Hide all cards first
+        cards.forEach(card => card.style.display = 'none');
+
+        // Show cards for current page
+        const pageCards = filteredCards.slice(startIndex, endIndex);
+        pageCards.forEach(card => {
+            card.style.display = 'block';
+            blogGrid.appendChild(card);
+        });
+
+        // 4. Update count text
+        if (countText) {
+            countText.innerHTML = `Showing <strong>${totalItems} Articles</strong>`;
+        }
+
+        // 5. Render pagination buttons
+        if (paginationContainer) {
+            let paginationHtml = '';
+            for (let i = 1; i <= totalPages; i++) {
+                paginationHtml += `<button class="${i === currentPage ? 'active' : ''}">${i}</button>`;
+            }
+            if (totalPages > 1 && currentPage < totalPages) {
+                paginationHtml += `<button aria-label="Next page">›</button>`;
+            }
+            paginationContainer.innerHTML = paginationHtml;
+
+            // Re-bind pagination click listeners
+            paginationContainer.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const label = btn.getAttribute('aria-label');
+                    if (label === 'Next page') {
+                        currentPage++;
+                    } else {
+                        currentPage = parseInt(btn.innerText);
+                    }
+                    filterAndRender();
+                    window.scrollTo({ top: 300, behavior: 'smooth' });
+                });
+            });
+        }
+    }
+
+    // Bind category click triggers
+    categories.forEach(btn => {
+        btn.addEventListener('click', () => {
+            categories.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCategory = btn.innerText.toLowerCase();
+            currentPage = 1;
+            filterAndRender();
+        });
+    });
+
+    // Bind search triggers
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            searchQuery = searchInput.value.toLowerCase();
+            currentPage = 1;
+            filterAndRender();
+        });
+    }
+
+    if (searchBtn && searchInput) {
+        searchBtn.addEventListener('click', () => {
+            searchQuery = searchInput.value.toLowerCase();
+            currentPage = 1;
+            filterAndRender();
+        });
+    }
+
+    // Bind sort change triggers
+    if (sortSelect) {
+        sortSelect.addEventListener('change', () => {
+            currentPage = 1;
+            filterAndRender();
+        });
+    }
+
+    // Newsletter subscription simulation
+    if (subscribeBtn && emailInput && newsletterBox) {
+        subscribeBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const email = emailInput.value.trim();
+            if (email && email.includes('@')) {
+                newsletterBox.innerHTML = `
+                    <div style="text-align: center; color: #10b981; font-weight: 700; padding: 20px 0;" class="page-transition">
+                        <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 12px; display: block; color: #10b981;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <h4 style="color: #0f172a; margin-bottom: 8px;">Subscribed!</h4>
+                        <p style="font-size: 13px; color: #64748b;">You're now on our mailing list.</p>
+                    </div>
+                `;
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        });
+    }
+
+    // Initial render
+    filterAndRender();
+})();
+</script>
+
+{% endblock %}

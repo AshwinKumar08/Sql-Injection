@@ -1,0 +1,96 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Coming Soon | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+
+<main class="coming-soon-page">
+
+    <div class="coming-background"></div>
+
+    <div class="container">
+
+        <section class="coming-wrapper">
+
+            <div class="coming-badge">
+                NEW EXPERIENCE COMING SOON
+            </div>
+
+            <h1>
+                Something Amazing Is On The Way
+            </h1>
+
+            <p class="coming-description">
+                We are preparing a completely new premium ecommerce experience
+                with modern features, faster performance and exclusive products
+                for technology enthusiasts.
+            </p>
+
+            <!-- Countdown -->
+            <div class="coming-countdown">
+
+                <div class="countdown-box">
+                    <strong>12</strong>
+                    <span>Days</span>
+                </div>
+
+                <div class="countdown-box">
+                    <strong>08</strong>
+                    <span>Hours</span>
+                </div>
+
+                <div class="countdown-box">
+                    <strong>42</strong>
+                    <span>Minutes</span>
+                </div>
+
+                <div class="countdown-box">
+                    <strong>19</strong>
+                    <span>Seconds</span>
+                </div>
+
+            </div>
+
+            <!-- Newsletter -->
+            <div class="coming-newsletter">
+
+                <h3>
+                    Get notified when we launch
+                </h3>
+
+                <p>
+                    Subscribe to receive updates, launch announcements
+                    and exclusive early access.
+                </p>
+
+                <form class="newsletter-form">
+
+                    <input type="email" placeholder="Enter your email address">
+
+                    <button type="submit">
+                        Notify Me
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="coming-actions">
+
+                <a href="{{ url_for('public.contact_us') }}">
+                    Contact Us
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

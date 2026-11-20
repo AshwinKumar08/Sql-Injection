@@ -1,0 +1,306 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}{% if product %}{{ product.name }}{% else %}Product Not Found{% endif %} | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+{% if not product %}
+<main class="product-detail-page">
+    <div class="container" style="text-align: center; padding: 100px 0;">
+        <span style="font-size: 64px;">🔍</span>
+        <h1 style="font-size: 32px; font-weight: bold; margin-top: 20px;">Product Not Found</h1>
+        <p style="color: #64748b; margin-top: 10px; margin-bottom: 30px;">The product you are looking for does not exist or has been removed.</p>
+        <a href="{{ url_for('public.products') }}" style="background: #2563eb; color: white; padding: 12px 30px; border-radius: 8px; font-weight: bold; text-decoration: none; display: inline-block;">Back to Products</a>
+    </div>
+</main>
+{% else %}
+<main class="product-detail-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="/">Home</a>
+            <span>›</span>
+            <a href="/products">Products</a>
+            <span>›</span>
+            <p>{{ product.name }}</p>
+        </div>
+
+        <section class="product-detail-card">
+
+            <div class="product-gallery">
+
+                <div class="product-main-image">
+                    <span class="product-badge">New Arrival</span>
+                    <img src="{{ url_for('static', filename=product.image) if product.image else 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=900&q=80' }}" alt="{{ product.name }}">
+                </div>
+
+                <div class="product-thumbnails">
+                    <div class="thumb active">
+                        <img src="{{ url_for('static', filename=product.image) if product.image else 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=300&q=80' }}" alt="">
+                    </div>
+
+                    <div class="thumb">
+                        <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=300&q=80" alt="">
+                    </div>
+
+                    <div class="thumb">
+                        <img src="https://images.unsplash.com/photo-1593640495253-23196b27a87f?auto=format&fit=crop&w=300&q=80" alt="">
+                    </div>
+
+                    <div class="thumb">
+                        <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=300&q=80" alt="">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="product-info">
+
+                <p class="product-category">{{ product.category_name or 'Computer / Hardware' }}</p>
+
+                <h1>{{ product.name }}</h1>
+
+                <div class="product-rating">
+                    <span>★★★★★</span>
+                    <p>4.9 rating</p>
+                    <small>128 reviews</small>
+                </div>
+
+                <p class="product-description">
+                    {{ product.description or 'Experience next-level performance built for gaming, creators and professionals.' }}
+                </p>
+
+                <div class="product-price-box">
+                    <div>
+                        <small>Price</small>
+                        <strong>${{ "%.2f"|format(product.price) }}</strong>
+                    </div>
+
+                    <span class="stock-status">{% if product.stock > 0 %}In Stock ({{ product.stock }}){% else %}Out of Stock{% endif %}</span>
+                </div>
+
+                <div class="product-options">
+
+                    <div class="option-group">
+                        <label>Memory</label>
+
+                        <div class="option-buttons">
+                            <button>16GB RAM</button>
+                            <button class="active">32GB RAM</button>
+                            <button>64GB RAM</button>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label>Storage</label>
+
+                        <div class="option-buttons">
+                            <button>512GB SSD</button>
+                            <button class="active">1TB SSD</button>
+                            <button>2TB SSD</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="product-actions">
+
+                    <div class="quantity-box">
+                        <button>-</button>
+                        <input type="text" value="1">
+                        <button>+</button>
+                    </div>
+
+                    <button class="add-cart-btn">Add to Cart</button>
+
+                    <button class="wishlist-btn">
+                        <svg class="product-svg-icon" viewBox="0 0 24 24">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <div class="product-services">
+
+                    <div>
+                        <span>
+                            <svg class="detail-service-icon" viewBox="0 0 24 24">
+                                <rect x="1" y="3" width="15" height="13" rx="2" ry="2" />
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                                <circle cx="5.5" cy="18.5" r="2.5" />
+                                <circle cx="18.5" cy="18.5" r="2.5" />
+                            </svg>
+                        </span>
+                        <p>
+                            <strong>Free Shipping</strong>
+                            <small>Delivery in 2-4 business days</small>
+                        </p>
+                    </div>
+
+                    <div>
+                        <span>
+                            <svg class="detail-service-icon" viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="m9 11 2 2 4-4" />
+                            </svg>
+                        </span>
+                        <p>
+                            <strong>2-Year Warranty</strong>
+                            <small>Official warranty included</small>
+                        </p>
+                    </div>
+
+                    <div>
+                        <span>
+                            <svg class="detail-service-icon" viewBox="0 0 24 24">
+                                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                                <path d="M21 3v5h-5" />
+                                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                                <path d="M3 21v-5h5" />
+                            </svg>
+                        </span>
+                        <p>
+                            <strong>Easy Returns</strong>
+                            <small>30-day return policy</small>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="product-tabs">
+
+            <div class="tab-buttons">
+                <button class="active">Description</button>
+                <button>Specifications</button>
+                <button>Reviews</button>
+            </div>
+
+            <div class="tab-content">
+
+                <h2>Product Description</h2>
+
+                <p>
+                    {{ product.description or 'Performance, reliability and modern design in one powerful machine. Designed to deliver a smooth and fast experience.' }}
+                </p>
+
+                <div class="spec-grid">
+
+                    <div>
+                        <strong>Processor</strong>
+                        <span>{{ 'Intel / AMD high-performance CPU' if 'laptop' in product.slug or 'pc' in product.slug else 'High-performance component' }}</span>
+                    </div>
+
+                    <div>
+                        <strong>Graphics</strong>
+                        <span>{{ 'NVIDIA GeForce RTX / AMD Radeon' if 'laptop' in product.slug or 'rtx' in product.slug else 'Modern hardware' }}</span>
+                    </div>
+
+                    <div>
+                        <strong>Availability</strong>
+                        <span>{{ product.stock }} units left</span>
+                    </div>
+
+                    <div>
+                        <strong>Rating</strong>
+                        <span>4.9 / 5.0 (Cohesive feedback)</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+(function() {
+    // 1. Gallery Thumbnail Swap
+    const mainImage = document.querySelector('.product-main-image img');
+    const thumbnails = document.querySelectorAll('.product-thumbnails .thumb');
+    
+    thumbnails.forEach(thumb => {
+        thumb.addEventListener('click', function() {
+            thumbnails.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            const newSrc = this.querySelector('img').getAttribute('src');
+            if (mainImage && newSrc) {
+                mainImage.setAttribute('src', newSrc);
+            }
+        });
+    });
+
+    // 2. Quantity Selector
+    const qtyBox = document.querySelector('.quantity-box');
+    if (qtyBox) {
+        const input = qtyBox.querySelector('input');
+        const buttons = qtyBox.querySelectorAll('button');
+        if (input && buttons.length === 2) {
+            const minusBtn = buttons[0];
+            const plusBtn = buttons[1];
+            
+            minusBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                let val = parseInt(input.value) || 1;
+                if (val > 1) {
+                    input.value = val - 1;
+                }
+            });
+            
+            plusBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                let val = parseInt(input.value) || 1;
+                input.value = val + 1;
+            });
+        }
+    }
+
+    // 3. Option Selector (Memory & Storage)
+    const optionGroups = document.querySelectorAll('.option-group');
+    optionGroups.forEach(group => {
+        const buttons = group.querySelectorAll('.option-buttons button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                buttons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    });
+
+    // 4. Tab Buttons Selection
+    const tabButtons = document.querySelectorAll('.tab-buttons button');
+    const tabContentTitle = document.querySelector('.tab-content h2');
+    const tabContentText = document.querySelector('.tab-content p');
+    
+    tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            tabButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            if (idx === 0) {
+                if (tabContentTitle) tabContentTitle.textContent = "Product Description";
+                if (tabContentText) tabContentText.textContent = `{{ product.description or 'Performance, reliability and modern design in one powerful machine. Designed to deliver a smooth and fast experience.' }}`;
+            } else if (idx === 1) {
+                if (tabContentTitle) tabContentTitle.textContent = "Specifications";
+                if (tabContentText) tabContentText.textContent = "High performance architecture | Optimized for speed and reliability | Curated by GOLIMAR Store.";
+            } else if (idx === 2) {
+                if (tabContentTitle) tabContentTitle.textContent = "Reviews";
+                if (tabContentText) tabContentText.textContent = "Outstanding performance and value! Exceeded expectations in raw workloads and thermal cooling tests. (5/5 stars)";
+            }
+        });
+    });
+})();
+</script>
+{% endif %}
+
+{% endblock %}

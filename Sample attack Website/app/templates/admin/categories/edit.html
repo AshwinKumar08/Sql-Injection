@@ -1,0 +1,70 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Edit Category{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <section class="admin-header">
+        <div>
+            <span>Admin Panel</span>
+            <h1>Edit Category</h1>
+            <p>Update category information and visibility in the store.</p>
+        </div>
+
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin.categories') }}" class="btn btn-light">Back to Categories</a>
+        </div>
+    </section>
+
+    <section class="add-category-wrapper">
+
+        <form method="POST" action="{{ url_for('admin.update_category', category_id=category.id) }}" class="admin-card add-category-form">
+
+            <div class="card-header">
+                <div>
+                    <h2>Category Information</h2>
+                    <p>Edit the category details below</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" name="name" value="{{ category.name }}" placeholder="Example: Laptops" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Slug</label>
+                    <input type="text" name="slug" value="{{ category.slug }}" placeholder="example: laptops" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="is_active">
+                        <option value="1" {% if category.is_active == 1 %}selected{% endif %}>Active</option>
+                        <option value="0" {% if category.is_active == 0 %}selected{% endif %}>Hidden</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Description</label>
+                    <textarea name="description" placeholder="Write a short category description...">{{ category.description or "" }}</textarea>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('admin.categories') }}" class="btn btn-light">Cancel</a>
+                <button type="submit" class="btn btn-primary">Update Category</button>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

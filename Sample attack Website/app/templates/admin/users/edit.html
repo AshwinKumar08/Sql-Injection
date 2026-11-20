@@ -1,0 +1,103 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Edit User{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <section class="admin-header">
+
+        <div>
+            <span>Admin Panel</span>
+            <h1>Edit User</h1>
+            <p>Update user account information, role and password.</p>
+        </div>
+
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin.users') }}" class="btn btn-light">
+                Back to Users
+            </a>
+        </div>
+
+    </section>
+
+    <section class="add-user-wrapper">
+
+        <form 
+            class="admin-card add-user-form"
+            method="POST"
+            action="{{ url_for('admin.update_user', user_id=user.id) }}"
+        >
+
+            <div class="card-header">
+                <div>
+                    <h2>User Information</h2>
+                    <p>Edit the fields below</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group full">
+                    <label>Full Name</label>
+                    <input 
+                        type="text"
+                        name="full_name"
+                        value="{{ user.full_name }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group full">
+                    <label>Email Address</label>
+                    <input 
+                        type="email"
+                        name="email"
+                        value="{{ user.email }}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>User Role</label>
+
+                    <select name="is_admin" required>
+                        <option value="0" {% if user.is_admin == 0 %}selected{% endif %}>
+                            Customer
+                        </option>
+
+                        <option value="1" {% if user.is_admin == 1 %}selected{% endif %}>
+                            Admin
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input 
+                        type="password"
+                        name="password"
+                        placeholder="Leave empty to keep old password"
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('admin.users') }}" class="btn btn-light">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Update User
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

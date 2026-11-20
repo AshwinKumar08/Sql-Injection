@@ -1,0 +1,144 @@
+{% extends "layouts/user.html" %}
+
+{% block title %}
+Account | GOLIMAR Computer Store
+{% endblock %}
+
+{% block breadcrumb_title %}
+Account
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-content">
+
+    <div class="account-header">
+        <div>
+            <span>ACCOUNT</span>
+            <h1>Account Details</h1>
+            <p>Update your personal information and profile photo.</p>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="admin-alert {{ category }}-alert">
+                    <div class="admin-alert-content">
+                        <span class="alert-icon">✓</span>
+                        <span>{{ message }}</span>
+                    </div>
+
+                    <button type="button" class="close-admin-alert">
+                        ×
+                    </button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="account-layout">
+
+        <div class="dashboard-box account-profile-box">
+
+            {% if user.avatar %}
+                <img
+                    src="{{ url_for('static', filename=user.avatar) }}"
+                    alt="{{ user.full_name }}"
+                    class="profile-avatar-large profile-avatar-image"
+                >
+            {% else %}
+                <div class="profile-avatar-large">
+                    {{ user.full_name[0]|upper if user.full_name else "U" }}
+                </div>
+            {% endif %}
+
+            <h2>{{ user.full_name }}</h2>
+            <p>{{ user.email }}</p>
+
+            <form
+                action="{{ url_for('public.update_user_photo') }}"
+                method="POST"
+                enctype="multipart/form-data"
+                class="account-photo-form"
+            >
+                <label class="upload-photo-btn">
+                    Upload Photo
+                    <input type="file" name="avatar" accept="image/png,image/jpeg,image/jpg,image/webp" hidden>
+                </label>
+
+                <button type="submit" class="save-account-btn photo-save-btn">
+                    Save Photo
+                </button>
+            </form>
+
+            {% if user.avatar %}
+                <form action="{{ url_for('public.delete_account_photo') }}" method="POST">
+                    <button type="submit" class="delete-photo-btn">
+                        Remove Photo
+                    </button>
+                </form>
+            {% endif %}
+
+        </div>
+
+        <div class="dashboard-box account-form-box">
+
+            <div class="box-header">
+                <h2>Personal Information</h2>
+            </div>
+
+            <form action="{{ url_for('public.update_user_account') }}" method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" name="first_name" value="{{ first_name }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" name="last_name" value="{{ last_name }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" value="{{ user.email }}" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" name="phone" value="{{ user.phone or '' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" name="date_of_birth" value="{{ user.date_of_birth or '' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Country</label>
+                        <select name="country">
+                            <option value="Germany" {% if user.country == "Germany" %}selected{% endif %}>Germany</option>
+                            <option value="France" {% if user.country == "France" %}selected{% endif %}>France</option>
+                            <option value="Netherlands" {% if user.country == "Netherlands" %}selected{% endif %}>Netherlands</option>
+                            <option value="Italy" {% if user.country == "Italy" %}selected{% endif %}>Italy</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="save-account-btn">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

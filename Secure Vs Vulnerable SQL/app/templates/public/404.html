@@ -1,0 +1,37 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}404 | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+
+<main class="not-found-page">
+
+    <div class="container">
+
+        <section class="not-found-card">
+
+            <div class="not-found-icon">
+                404
+            </div>
+
+            <span>PAGE NOT FOUND</span>
+
+            <h1>Oops! This page does not exist.</h1>
+
+            <p>
+                The page you are looking for may have been moved, deleted,
+                or the URL may be incorrect.
+            </p>
+
+            <div class="not-found-actions">
+                <a href="{{ url_for('public.home') }}">Back to Home</a>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+services:
+  golimar-store:
+    build: .
+    container_name: golimar-store
+    ports:
+      - "2000:2000"
+    volumes:
+      # Mount project files so changes reflect without rebuild
+      - .:/app
+      # Prevent host node_modules / .venv from overriding container installs
+      - /app/node_modules
+      - /app/.venv
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1

@@ -1,0 +1,287 @@
+{% extends "layouts/admin.html" %}
+
+{% block title %}Products Management{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+
+    <section class="admin-header">
+
+        <div>
+            <span>Admin Panel</span>
+            <h1>Products</h1>
+            <p>Manage all store products, prices, stock status and product visibility.</p>
+        </div>
+
+        <div class="admin-header-actions">
+            <a href="{{ url_for('admin.create_product') }}" class="btn btn-primary">
+                Create Product
+            </a>
+        </div>
+
+    </section>
+
+    {% include "partials/admin/alerts.html" %}
+
+    <section class="products-toolbar">
+
+        <div class="users-search">
+
+            <div class="search-icon">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20L17 17"></path>
+                </svg>
+
+            </div>
+
+            <input type="text" placeholder="Search product by name, SKU or category...">
+
+        </div>
+
+        <div class="products-filters">
+
+            <select>
+                <option>All Categories</option>
+                <option>Laptops</option>
+                <option>Monitors</option>
+                <option>Keyboards</option>
+                <option>Accessories</option>
+            </select>
+
+            <select>
+                <option>All Status</option>
+                <option>Published</option>
+                <option>Draft</option>
+                <option>Low Stock</option>
+                <option>Out of Stock</option>
+            </select>
+
+        </div>
+
+    </section>
+
+
+    <section class="product-stats-grid">
+
+        <div class="product-mini-card">
+
+            <div class="stat-icon">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 7.5L12 3l9 4.5"/>
+                    <path d="M3 7.5v9L12 21l9-4.5v-9"/>
+                    <path d="M12 21V12"/>
+                    <path d="M21 7.5l-9 4.5L3 7.5"/>
+                </svg>
+
+            </div>
+
+            <div>
+                <p>Total Products</p>
+                <strong>{{ stats.total_products or 0 }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="product-mini-card">
+
+            <span class="status-icon">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5"></path>
+                </svg>
+
+            </span>
+
+            <div>
+                <p>Published</p>
+                <strong>{{ stats.published_products or 0 }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="product-mini-card">
+
+            <span class="warning-icon">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3L2 21h20L12 3z"></path>
+                    <path d="M12 9v4"></path>
+                    <path d="M12 17h.01"></path>
+                </svg>
+
+            </span>
+
+            <div>
+                <p>Low Stock</p>
+                <strong>{{ stats.low_stock_products or 0 }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="product-mini-card">
+
+            <span class="blocked-icon">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M8 8l8 8"></path>
+                </svg>
+
+            </span>
+
+            <div>
+                <p>Out of Stock</p>
+                <strong>{{ stats.out_of_stock_products or 0 }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="admin-card">
+
+        <div class="card-header">
+
+            <div>
+                <h2>Product List</h2>
+                <p>All products currently available in your store</p>
+            </div>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Stock</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% if products %}
+
+                        {% for product in products %}
+
+                            <tr>
+
+                                <td>#{{ product.id }}</td>
+
+                                <td>
+                                    <div class="product-table-cell">
+                                        <div>
+                                            <strong>{{ product.name }}</strong>
+                                            <small>{{ product.slug }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>{{ product.category_name or "Uncategorized" }}</td>
+
+                                <td>{{ product.stock or 0 }}</td>
+
+                                <td>${{ "%.2f"|format(product.price) }}</td>
+
+                                <td>
+
+                                    {% if product.stock == 0 %}
+
+                                        <span class="badge canceled">Out of Stock</span>
+
+                                    {% elif product.stock <= 10 %}
+
+                                        <span class="badge pending">Low Stock</span>
+
+                                    {% elif product.is_active == 1 %}
+
+                                        <span class="badge paid">Published</span>
+
+                                    {% else %}
+
+                                        <span class="badge canceled">Draft</span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    <div class="table-actions">
+
+                                        <a href="{{ url_for('admin.edit_product', product_id=product.id) }}" class="action-btn edit-btn" title="Edit">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M16.86 3.49a1.75 1.75 0 0 1 2.48 0l1.17 1.17a1.75 1.75 0 0 1 0 2.48L8.8 18.85 4 20l1.15-4.8L16.86 3.49z"/>
+                                                <path d="M15.5 4.85l3.65 3.65"/>
+                                            </svg>
+                                        </a>
+
+                                        <form 
+                                            method="POST"
+                                            action="{{ url_for('admin.delete_product', product_id=product.id) }}"
+                                            class="delete-form"
+                                            data-delete-title="Delete Product"
+                                            data-delete-text="Are you sure you want to delete this product?"
+                                        >
+                                            <button type="submit" class="action-btn delete-btn" title="Delete">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M4 7h16"/>
+                                                    <path d="M10 11v6"/>
+                                                    <path d="M14 11v6"/>
+                                                    <path d="M6 7l1 14h10l1-14"/>
+                                                    <path d="M9 7V4h6v3"/>
+                                                </svg>
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 32px;">
+                                No products found.
+                            </td>
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% include "partials/admin/delete-modal.html" %}
+
+{% endblock %}

@@ -1,0 +1,179 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Search | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="search-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>›</span>
+            <p>Search Results</p>
+        </div>
+
+        <!-- Search Hero -->
+        <section class="search-hero">
+
+            <div>
+                <span>SEARCH</span>
+                <h1>Search Results</h1>
+                <p>
+                    Showing products related to:
+                    <strong>"Gaming Laptop"</strong>
+                </p>
+            </div>
+
+            <div class="search-hero-box">
+
+                <input type="text" placeholder="Search products...">
+
+                <button>
+                    Search
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Layout -->
+        <section class="search-layout">
+
+            <!-- Sidebar -->
+            <aside class="search-sidebar">
+
+                <div class="filter-box">
+
+                    <h3>Categories</h3>
+
+                    <label><input type="checkbox"> Laptops</label>
+                    <label><input type="checkbox"> Gaming</label>
+                    <label><input type="checkbox"> Monitors</label>
+                    <label><input type="checkbox"> Accessories</label>
+                    <label><input type="checkbox"> Networking</label>
+
+                </div>
+
+                <div class="filter-box">
+
+                    <h3>Price Range</h3>
+
+                    <label><input type="radio" name="price"> Under $500</label>
+                    <label><input type="radio" name="price"> $500 - $1000</label>
+                    <label><input type="radio" name="price"> $1000 - $2000</label>
+                    <label><input type="radio" name="price"> Above $2000</label>
+
+                </div>
+
+                <div class="filter-box">
+
+                    <h3>Brands</h3>
+
+                    <label><input type="checkbox"> ASUS</label>
+                    <label><input type="checkbox"> Dell</label>
+                    <label><input type="checkbox"> Lenovo</label>
+                    <label><input type="checkbox"> MSI</label>
+                    <label><input type="checkbox"> Razer</label>
+
+                </div>
+
+            </aside>
+
+            <!-- Results -->
+            <div class="search-results">
+
+                <!-- Top -->
+                <div class="results-top">
+
+                    <p>
+                        Found <strong>{{ products|length }} products</strong>
+                    </p>
+
+                    <div class="results-actions">
+
+                        <select>
+                            <option>Latest Products</option>
+                            <option>Price Low to High</option>
+                            <option>Price High to Low</option>
+                            <option>Best Rated</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- Products Grid -->
+                <div class="search-products-grid">
+                    {% if products|length == 0 %}
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 48px 0; color: #64748b;">
+                        <span style="font-size: 48px;">🔍</span>
+                        <p style="margin-top: 16px; font-size: 18px; font-weight: 600;">No products found matching your search.</p>
+                    </div>
+                    {% else %}
+                    {% for product in products %}
+                    <!-- Product -->
+                    <div class="search-product-card">
+
+                        <div class="search-product-image">
+                            <a href="{{ url_for('public.product_detail', slug=product.slug) }}">
+                                <img src="{{ product.image or 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80' }}" alt="{{ product.name }}">
+                            </a>
+                        </div>
+
+                        <div class="search-product-content">
+
+                            <small>Hardware</small>
+
+                            <h3>
+                                <a href="{{ url_for('public.product_detail', slug=product.slug) }}">
+                                    {{ product.name }}
+                                </a>
+                            </h3>
+
+                            <div class="product-rating">
+                                ★★★★★
+                                <span>({{ 40 + (product.id * 7) % 90 }})</span>
+                            </div>
+
+                            <p>
+                                {{ product.description }}
+                            </p>
+
+                            <div class="search-product-bottom">
+
+                                <strong>${{ "%.2f"|format(product.price) }}</strong>
+
+                                <button>
+                                    Add to Cart
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>›</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,195 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}{{ category.name }} | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="category-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="{{ url_for('public.home') }}">Home</a>
+            <span>›</span>
+            <a href="{{ url_for('public.products') }}">Products</a>
+            <span>›</span>
+            <p>{{ category.name }}</p>
+        </div>
+
+        <!-- Hero -->
+        <section class="category-hero">
+
+            <div class="category-hero-content">
+
+                <span>COLLECTION</span>
+
+                <h1>{{ category.name }}</h1>
+
+                <p>
+                    {{ category.description }}
+                </p>
+
+                <div class="category-meta">
+
+                    <div>
+                        <strong>{{ products|length }}+</strong>
+                        <small>Products</small>
+                    </div>
+
+                    <div>
+                        <strong>24</strong>
+                        <small>Brands</small>
+                    </div>
+
+                    <div>
+                        <strong>4.9★</strong>
+                        <small>Average Rating</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="category-hero-image">
+
+                <img src="{{ url_for('static', filename='images/hero-computer.avif') }}" alt="">
+
+            </div>
+
+        </section>
+
+        <!-- Layout -->
+        <section class="category-layout">
+
+            <!-- Sidebar -->
+            <aside class="category-sidebar">
+
+                <div class="category-filter-box">
+
+                    <h3>Sub Categories</h3>
+
+                    <label><input type="checkbox"> RTX Gaming</label>
+                    <label><input type="checkbox"> Budget Gaming</label>
+                    <label><input type="checkbox"> Ultra Thin</label>
+                    <label><input type="checkbox"> Streaming</label>
+                    <label><input type="checkbox"> Creator Laptops</label>
+
+                </div>
+
+                <div class="category-filter-box">
+
+                    <h3>Brands</h3>
+
+                    <label><input type="checkbox"> ASUS</label>
+                    <label><input type="checkbox"> MSI</label>
+                    <label><input type="checkbox"> Lenovo</label>
+                    <label><input type="checkbox"> Acer</label>
+                    <label><input type="checkbox"> Razer</label>
+
+                </div>
+
+                <div class="category-filter-box">
+
+                    <h3>Price Range</h3>
+
+                    <label><input type="radio" name="price"> Under $1000</label>
+                    <label><input type="radio" name="price"> $1000 - $2000</label>
+                    <label><input type="radio" name="price"> $2000 - $3000</label>
+                    <label><input type="radio" name="price"> Above $3000</label>
+
+                </div>
+
+            </aside>
+
+            <!-- Products -->
+            <div class="category-products-area">
+
+                <!-- Top -->
+                <div class="category-topbar">
+
+                    <p>
+                        Showing <strong>{{ products|length }} products</strong>
+                    </p>
+
+                    <div class="category-top-actions">
+
+                        <select>
+                            <option>Latest Products</option>
+                            <option>Price Low to High</option>
+                            <option>Price High to Low</option>
+                            <option>Best Rated</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- Grid -->
+                <div class="category-products-grid">
+
+                    {% for product in products %}
+                    <div class="category-product-card">
+                        <div class="category-product-image">
+                            <a href="{{ url_for('public.product_detail', slug=product.slug) }}">
+                                {% if product.image %}
+                                <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+                                {% else %}
+                                <img src="{{ url_for('static', filename='images/product-1.avif') }}" alt="{{ product.name }}">
+                                {% endif %}
+                            </a>
+                        </div>
+
+                        <div class="category-product-content">
+                            <small>{{ category.name }}</small>
+
+                            <h3>
+                                <a href="{{ url_for('public.product_detail', slug=product.slug) }}">
+                                    {{ product.name }}
+                                </a>
+                            </h3>
+
+                            <div class="category-rating">
+                                ★★★★★
+                                <span>(128)</span>
+                            </div>
+
+                            <p>
+                                {{ product.description }}
+                            </p>
+
+                            <div class="category-product-bottom">
+                                <strong>${{ "%.2f"|format(product.price) }}</strong>
+                                <button class="cart-btn">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="w-full text-center py-12 text-slate-500 col-span-3">
+                        <p class="text-lg font-semibold">No products found in this category.</p>
+                        <p class="text-sm">We are working on bringing these items to the store soon.</p>
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="category-pagination">
+
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>›</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

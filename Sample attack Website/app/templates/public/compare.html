@@ -1,0 +1,125 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Compare Products | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="compare-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>›</span>
+            <p>Compare Products</p>
+        </div>
+
+        <section class="compare-hero">
+            <div>
+                <span>PRODUCT COMPARISON</span>
+                <h1>Compare Products</h1>
+                <p>Compare specifications, prices and features before making your final choice.</p>
+            </div>
+        </section>
+
+        <section class="compare-table-box">
+
+            <div class="compare-table">
+
+                <div class="compare-row compare-head">
+                    <div class="compare-label">Product</div>
+
+                    <div class="compare-product">
+                        <button class="remove-compare">×</button>
+                        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=400&q=80" alt="">
+                        <h3>ASUS ROG Strix G16</h3>
+                        <strong>$1,299.99</strong>
+                    </div>
+
+                    <div class="compare-product">
+                        <button class="remove-compare">×</button>
+                        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=400&q=80" alt="">
+                        <h3>MSI Raider GE78</h3>
+                        <strong>$2,199.99</strong>
+                    </div>
+
+                    <div class="compare-product">
+                        <button class="remove-compare">×</button>
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=400&q=80" alt="">
+                        <h3>Lenovo Legion Pro</h3>
+                        <strong>$1,799.99</strong>
+                    </div>
+                </div>
+
+                <div class="compare-row">
+                    <div class="compare-label">Category</div>
+                    <div>Gaming Laptop</div>
+                    <div>Gaming Laptop</div>
+                    <div>Gaming Laptop</div>
+                </div>
+
+                <div class="compare-row">
+                    <div class="compare-label">Processor</div>
+                    <div>Intel Core i7</div>
+                    <div>Intel Core i9</div>
+                    <div>AMD Ryzen 9</div>
+                </div>
+
+                <div class="compare-row">
+                    <div class="compare-label">Graphics</div>
+                    <div>NVIDIA RTX 4070</div>
+                    <div>NVIDIA RTX 4080</div>
+                    <div>NVIDIA RTX 4070 Ti</div>
+                </div>
+
+                <div class="compare-row">
+                    <div class="compare-label">Memory</div>
+                    <div>32GB RAM</div>
+                    <div>32GB RAM</div>
+                    <div>64GB RAM</div>
+                </div>
+
+                <div class="compare-row">
+                    <div class="compare-label">Storage</div>
+                    <div>1TB SSD</div>
+                    <div>2TB SSD</div>
+                    <div>1TB SSD</div>
+                </div>
+
+                <div class="compare-row">
+                    <div class="compare-label">Display</div>
+                    <div>16" 165Hz</div>
+                    <div>17" 240Hz</div>
+                    <div>16" 165Hz</div>
+                </div>
+
+                <div class="compare-row">
+                    <div class="compare-label">Rating</div>
+                    <div class="stars">★★★★★ <span>(128)</span></div>
+                    <div class="stars">★★★★★ <span>(84)</span></div>
+                    <div class="stars">★★★★★ <span>(65)</span></div>
+                </div>
+
+                <div class="compare-row">
+                    <div class="compare-label">Availability</div>
+                    <div><span class="stock in-stock">In Stock</span></div>
+                    <div><span class="stock limited">Limited</span></div>
+                    <div><span class="stock in-stock">In Stock</span></div>
+                </div>
+
+                <div class="compare-row compare-actions-row">
+                    <div class="compare-label">Action</div>
+                    <div><button>Add to Cart</button></div>
+                    <div><button>Add to Cart</button></div>
+                    <div><button>Add to Cart</button></div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}

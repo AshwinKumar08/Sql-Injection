@@ -1,0 +1,33 @@
+{% if request.headers.get('X-SPA-Request') == 'true' %}
+    {% block content %}{% endblock %}
+{% else %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Panel{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    {% include "partials/admin-sidebar.html" %}
+
+    <main class="admin-main">
+        <div class="admin-container">
+            {{ self.content() }}
+        </div>
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
+{% endif %}

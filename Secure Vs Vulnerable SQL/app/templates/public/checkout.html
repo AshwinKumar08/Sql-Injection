@@ -1,0 +1,186 @@
+{% extends "layouts/public.html" %}
+
+{% block title %}Checkout | GOLIMAR Computer Store{% endblock %}
+
+{% block content %}
+
+<main class="checkout-page">
+
+    <div class="container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>›</span>
+            <a href="cart.html">Shopping Cart</a>
+            <span>›</span>
+            <p>Checkout</p>
+        </div>
+
+        <div class="checkout-header">
+            <h1>Checkout</h1>
+            <p>Complete your order by entering your shipping and payment details.</p>
+        </div>
+
+        <section class="checkout-layout">
+
+            <div class="checkout-form-area">
+
+                <div class="checkout-box">
+                    <h2>Shipping Information</h2>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" placeholder="John">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" placeholder="Doe">
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="john@example.com">
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Street Address</label>
+                            <input type="text" placeholder="Street name and house number">
+                        </div>
+
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" placeholder="Rostock">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Postal Code</label>
+                            <input type="text" placeholder="18055">
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Country</label>
+                            <select>
+                                <option>Germany</option>
+                                <option>France</option>
+                                <option>Netherlands</option>
+                                <option>Italy</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-box">
+                    <h2>Payment Method</h2>
+
+                    <div class="payment-options">
+                        <label class="payment-card active">
+                            <input type="radio" name="payment" checked>
+                            <span>💳</span>
+                            <div>
+                                <strong>Credit Card</strong>
+                                <small>Pay securely with your card</small>
+                            </div>
+                        </label>
+
+                        <label class="payment-card">
+                            <input type="radio" name="payment">
+                            <span>🅿</span>
+                            <div>
+                                <strong>PayPal</strong>
+                                <small>Pay using your PayPal account</small>
+                            </div>
+                        </label>
+
+                        <label class="payment-card">
+                            <input type="radio" name="payment">
+                            <span>🏦</span>
+                            <div>
+                                <strong>Bank Transfer</strong>
+                                <small>Manual payment by bank transfer</small>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="card-fields">
+                        <div class="form-group full">
+                            <label>Card Number</label>
+                            <input type="text" placeholder="1234 5678 9012 3456">
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" placeholder="MM / YY">
+                            </div>
+
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <aside class="checkout-summary">
+
+                <h3>Order Summary</h3>
+
+                <div class="checkout-product">
+                    <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=300&q=80" alt="">
+                    <div>
+                        <strong>ASUS ROG Strix G16</strong>
+                        <span>Qty: 1</span>
+                    </div>
+                    <p>$1,299.99</p>
+                </div>
+
+                <div class="checkout-product">
+                    <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=300&q=80" alt="">
+                    <div>
+                        <strong>RTX 4070 Ti</strong>
+                        <span>Qty: 1</span>
+                    </div>
+                    <p>$799.99</p>
+                </div>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong>$2,099.98</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Shipping</span>
+                    <strong>Free</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Tax</span>
+                    <strong>$0.00</strong>
+                </div>
+
+                <div class="checkout-total">
+                    <span>Total</span>
+                    <strong>$2,099.98</strong>
+                </div>
+
+                <button class="place-order-btn">
+                    Place Order
+                </button>
+
+                <p class="secure-note">
+                    🔒 Your payment information is secure and encrypted.
+                </p>
+
+            </aside>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}
