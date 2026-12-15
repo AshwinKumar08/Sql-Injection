@@ -214,8 +214,6 @@ For frontend-only development:
 npm run dev
 ```
 
----
-
 ## 🎯 Project Goals
 
 * Demonstrate full-stack web development
@@ -224,46 +222,6 @@ npm run dev
 * Implement modern e-commerce workflows
 * Provide a realistic portfolio project
 * Support cybersecurity learning scenarios
-
----
-
-## 🖼️ Screenshots
-
-### Homepage
-
-<p align="center">
-  <img src="screenshots/index.jpg" width="100%">
-</p>
-
-### Products
-
-<p align="center">
-  <img src="screenshots/products.jpg" width="100%">
-</p>
-
-### Product Details
-
-<p align="center">
-  <img src="screenshots/product-detail.jpg" width="100%">
-</p>
-
-### Shopping Cart
-
-<p align="center">
-  <img src="screenshots/cart.jpg" width="100%">
-</p>
-
-### User Dashboard
-
-<p align="center">
-  <img src="screenshots/dashboard.jpg" width="100%">
-</p>
-
-### Admin Panel
-
-<p align="center">
-  <img src="screenshots/admin.jpg" width="100%">
-</p>
 
 ---
 
